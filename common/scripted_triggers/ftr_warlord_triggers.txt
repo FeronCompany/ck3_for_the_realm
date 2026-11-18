@@ -88,12 +88,12 @@ ftr_military_intervention_has_non_domain_border_county_trigger = {
 	}
 }
 
-# 求值域：交互上下文。存在一块与对方相邻且发展度低（<= 8）的伯爵领。
+# 求值域：交互上下文。存在一块与对方相邻且繁荣度低（<= 8）的伯爵领。
 ftr_military_intervention_has_poor_border_county_trigger = {
 	scope:actor = {
 		any_sub_realm_county = {
 			is_neighbor_to_realm = scope:recipient
-			development_level <= 8
+			prosperity_level <= 8
 		}
 	}
 }

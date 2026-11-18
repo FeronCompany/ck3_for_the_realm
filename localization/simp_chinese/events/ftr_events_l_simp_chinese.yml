@@ -519,7 +519,6 @@
  ftr_councillor_event.0001.opening:0 "[secondary_actor.Custom2('AppropriateGreeting', ROOT.Char)]"
  ftr_councillor_event.0001.desc:0 "我准备近期安排你作为特使前往[recipient.GetShortUIName]的首府进行一次友好访问。"
  ftr_councillor_event.0001.desc.1:0 "我准备近期安排你作为特使前往[recipient.GetShortUIName]的首府进行一次友好访问，目标是与[recipient.GetShortUIName]改善关系。"
- ftr_councillor_event.0001.desc.2:0 "我准备近期安排你作为特使前往[recipient.GetShortUIName]的首府进行一次友好访问，目标是在[recipient.GetShortUIName]那里赚些外快。"
  ftr_councillor_event.0001.desc.3:0 "我准备近期安排你作为特使前往[recipient.GetShortUIName]的首府进行一次友好访问，目标是吓唬一下[recipient.GetShortUIName]。"
  ftr_councillor_event.0001.desc.4:0 "我准备近期安排你作为特使前往[recipient.GetShortUIName]的首府进行一次友好访问，目标是敦促[recipient.GetShortUIName]皈依正信。"
  ftr_councillor_event.0001.a:0 "马上出发"
@@ -543,12 +542,6 @@
  ftr_envoy_begone_tt:0 "扫地出门"
  ftr_envoy_begone_content_tt:0 "[recipient.GetShortUIName]关闭城门，拒绝招待[secondary_actor.GetShortUIName]。"
 
- ftr_councillor_event.0004.t:0 "贸易请求"
- ftr_councillor_event.0004.desc:0 "[actor.GetShortUIName]派遣的使者[secondary_actor.GetShortUIName]已经抵达宫门，据说是要来进行一场贸易活动。"
- ftr_councillor_event.0004.a:0 "欢迎往来客商"
- ftr_councillor_event.0004.b:0 "能不能透露点消息"
- ftr_councillor_event.0004.c:0 "我们不交易"
- ftr_councillor_event.0004.d:0 "伪造一场劫匪事故"
 
  ftr_councillor_event.0005.t:0 "军事威胁"
  ftr_councillor_event.0005.desc:0 "[actor.GetShortUIName]派遣的使者[secondary_actor.GetShortUIName]已经抵达宫门，要求我们上缴贡品，对方气势汹汹，言语中透露着对我们力量的不屑。"
@@ -588,35 +581,13 @@
  ftr_envoy_rivalry_result_tt:0 "关系恶化"
  ftr_envoy_rivalry_result_content_tt:0 "[secondary_actor.GetShortUIName]在[recipient.GetShortUIName]首都的友好访问结果不尽如人意，双边关系显著恶化了。"
 
- ftr_councillor_event.0011.t:0 "意外收获"
- ftr_councillor_event.0011.desc:0 "[secondary_actor.GetShortUIName]在[recipient.GetShortUIName]首都的贸易活动收获了额外的成果，贸易收入显著增加了。"
- ftr_councillor_event.0011.a:0 "上缴国库"
- ftr_councillor_event.0011.b:0 "据为己有"
  ftr_envoy_extra_money_result_tt:0 "意外收获"
  ftr_envoy_extra_money_result_content_tt:0 "[secondary_actor.GetShortUIName]在[recipient.GetShortUIName]首都的贸易活动收获了额外的成果。"
 
- ftr_councillor_event.0012.t:0 "贸易大亨"
- ftr_councillor_event.0012.desc:0 "[secondary_actor.GetShortUIName]在[recipient.GetShortUIName]首都的贸易活动大获成功，收入颇丰。"
- ftr_councillor_event.0012.a:0 "满载而归"
- ftr_envoy_trade_succ_result_tt:0 "贸易大亨"
- ftr_envoy_trade_succ_result_content_tt:0 "[secondary_actor.GetShortUIName]在[recipient.GetShortUIName]首都的贸易活动大获成功，收入颇丰。"
 
- ftr_councillor_event.0013.t:0 "疑似间谍"
- ftr_councillor_event.0013.desc:0 "[secondary_actor.GetShortUIName]在[recipient.GetShortUIName]首都的贸易活动颇为可疑，有人举报[secondary_actor.GetShortUIName]在从事间谍活动。"
- ftr_councillor_event.0013.a:0 "抓起来"
- ftr_councillor_event.0013.b:0 "警告一下"
- ftr_envoy_suspect_spy_result_1_tt:0 "疑似间谍"
- ftr_envoy_suspect_spy_result_1_content_tt:0 "[secondary_actor.GetShortUIName]在[recipient.GetShortUIName]首都的贸易活动被举报为间谍活动，因此被捕。"
  ftr_envoy_suspect_spy_result_2_tt:0 "疑似间谍"
- ftr_envoy_suspect_spy_result_2_content_tt:0 "[secondary_actor.GetShortUIName]在[recipient.GetShortUIName]首都的贸易活动被举报为间谍活动，但[recipient.GetShortUIName]只是口头警告了一下。"
 
- ftr_councillor_event.0015.t:0 "获取商业机密"
- ftr_councillor_event.0015.desc:0 "在与[secondary_actor.GetShortUIName]及其助手们的贸易往来中，[recipient.GetShortUIName]偶然得知了[actor.GetShortUIName]的一些商业情报。"
- ftr_councillor_event.0015.a:0 "不错"
 
- ftr_councillor_event.0016.t:0 "守口如瓶"
- ftr_councillor_event.0016.desc:0 "在与[secondary_actor.GetShortUIName]及其助手们的贸易往来中，[recipient.GetShortUIName]未能获取到任何有用的情报。"
- ftr_councillor_event.0016.a:0 "算了"
 
  ftr_councillor_event.0017.t:0 "无法反驳"
  ftr_councillor_event.0017.desc:0 "在与[secondary_actor.GetShortUIName]探讨神学问题时，[recipient.GetShortUIName]不由得被[secondary_actor.GetHerHis]言语折服。不得不承认，[secondary_actor.GetSheHe]说的太有道理了。"
@@ -645,8 +616,4 @@
  ftr_envoy_ally_result_tt:0 "缔结同盟"
  ftr_envoy_ally_result_content_tt:0 "[secondary_actor.GetShortUIName]在[recipient.GetShortUIName]首都的友好访问收获颇丰，最终[actor.GetShortUIName]和[recipient.GetShortUIName]缔结盟约。"
 
- ftr_councillor_event.0021.t:0 "商队被劫"
- ftr_councillor_event.0021.desc:0 "[secondary_actor.GetShortUIName]在[recipient.GetShortUIName]首都的商业活动原本进展顺利，但是中途却遭遇意外，商队被劫匪屠戮，[secondary_actor.GetShortUIName]也不幸遇害。有证据表明[recipient.GetShortUIName]也参与其中，目的是劫夺商队的资产。"
- ftr_councillor_event.0021.a:0 "也许真的只是意外"
- ftr_councillor_event.0021.b:0 "我不相信[recipient.GetShortUIName]的说辞！"
 

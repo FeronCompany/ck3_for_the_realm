@@ -26,11 +26,17 @@ ftr_coup_success_effect = {
 		}
 	}
 	scope:owner = {
-		imprison = {
-			target = scope:target
-			type = dungeon
+		if = {
+			limit = { is_ruler = yes }
+			imprison = {
+				target = scope:target
+				type = dungeon
+			}
 		}
-		add_legitimacy = massive_legitimacy_loss
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = massive_legitimacy_loss
+		}
 		add_dread = 50
 	}
 	ftr_coup_transfer_realm_effect = yes
@@ -121,11 +127,17 @@ ftr_coup_failure_effect = {
 			save_scope_as = target
 		}
 		every_scheme_agent_character = {
-			limit = { NOT = { this = scope:coup_scheme.scheme_owner } }
+			limit = {
+				NOT = { this = scope:coup_scheme.scheme_owner }
+				is_alive = yes
+			}
 			scope:target = {
-				imprison = {
-					target = prev
-					type = dungeon
+				if = {
+					limit = { is_ruler = yes }
+					imprison = {
+						target = prev
+						type = dungeon
+					}
 				}
 				add_opinion = {
 					target = prev
@@ -134,13 +146,19 @@ ftr_coup_failure_effect = {
 			}
 		}
 		scope:target = {
-			imprison = {
-				target = scope:coup_scheme.scheme_owner
-				type = dungeon
+			if = {
+				limit = { is_ruler = yes }
+				imprison = {
+					target = scope:coup_scheme.scheme_owner
+					type = dungeon
+				}
 			}
-			add_opinion = {
-				target = scope:coup_scheme.scheme_owner
-				modifier = ftr_attempted_coup_crime
+			if = {
+				limit = { scope:coup_scheme.scheme_owner = { is_alive = yes } }
+				add_opinion = {
+					target = scope:coup_scheme.scheme_owner
+					modifier = ftr_attempted_coup_crime
+				}
 			}
 		}
 		end_scheme = yes
@@ -177,6 +195,11 @@ ftr_coup_strip_all_titles_effect = {
 	}
 	scope:target = {
 		every_held_title = {
+			title_tier >= county
+			limit = {
+				is_landless_type_title = no
+				is_noble_family_title = no
+			}
 			change_title_holder_include_vassals = {
 				holder = scope:owner
 				change = scope:ftr_coup_strip_change
@@ -213,7 +236,10 @@ ftr_coup_away_success_effect = {
 		}
 	}
 	scope:owner = {
-		add_legitimacy = massive_legitimacy_loss
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = massive_legitimacy_loss
+		}
 		add_dread = 50
 	}
 	ftr_coup_transfer_realm_effect = yes

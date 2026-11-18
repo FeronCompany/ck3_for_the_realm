@@ -517,7 +517,6 @@
  ftr_councillor_event.0001.opening:0 "[secondary_actor.Custom2('AppropriateGreeting', ROOT.Char)]"
  ftr_councillor_event.0001.desc:0 "I plan to arrange for you to make a friendly visit to the capital of [recipient.GetShortUIName] as a special envoy in the near future."
  ftr_councillor_event.0001.desc.1:0 " am preparing to arrange for you to make a friendly visit to the capital of [recipient.GetShortUIName] as an envoy in the near future, with the goal of improving relations with [recipient.GetShortUIName]."
- ftr_councillor_event.0001.desc.2:0 "I plan to arrange for you to make a friendly visit to the capital of [recipient.GetShortUIName] as an envoy in the near future, with the goal of earning some extra money there."
  ftr_councillor_event.0001.desc.3:0 "I plan to arrange for you to make a friendly visit to the capital of [recipient.GetShortUIName] as an envoy in the near future, with the goal of deterring [recipient.GetShortUIName]."
  ftr_councillor_event.0001.desc.4:0 "I am preparing to arrange for you to make a friendly visit to the capital of [recipient.GetShortUIName] as an envoy in the near future, with the goal of urging [recipient.GetShortUIName] to convert to our faith."
  ftr_councillor_event.0001.a:0 "Let's go!"
@@ -541,12 +540,6 @@
  ftr_envoy_begone_tt:0 "Begone"
  ftr_envoy_begone_content_tt:0 "[recipient.GetShortUIName] closes the city gate and refuses to entertain [secondary_actor.GetShortUIName]."
 
- ftr_councillor_event.0004.t:0 "Trade Request"
- ftr_councillor_event.0004.desc:0 "The messenger [secondary_actor.GetShortUIName] sent by [actor.GetShortUIName] has arrived at the palace gate and is said to be coming for a trade activity."
- ftr_councillor_event.0004.a:0 "Welcome to business"
- ftr_councillor_event.0004.b:0 "Can you reveal some information?"
- ftr_councillor_event.0004.c:0 "We don't trade"
- ftr_councillor_event.0004.d:0 "Fake a robber accident"
 
  ftr_councillor_event.0005.t:0 "Military Deterrence"
  ftr_councillor_event.0005.desc:0 "The messenger [secondary_actor.GetShortUIName] sent by [actor.GetShortUIName] has arrived at the palace gate, asking us to hand over the tribute with a fierce momentum, and his words reveal disdain for our strength."
@@ -586,35 +579,13 @@
  ftr_envoy_rivalry_result_tt:0 "Deterioration of Relations"
  ftr_envoy_rivalry_result_content_tt:0 "The friendly visit of the Special Envoy [secondary_actor.GetShortUIName] in the capital of [recipient.GetShortUIName] turned out unsatisfactorily and bilateral relations deteriorated significantly."
 
- ftr_councillor_event.0011.t:0 "Extra Income"
- ftr_councillor_event.0011.desc:0 "The trade activities of the Special Envoy [secondary_actor.GetShortUIName] in the capital of [recipient.GetShortUIName] have yielded additional results, with a significant increase in trade revenues."
- ftr_councillor_event.0011.a:0 "To the Treasury"
- ftr_councillor_event.0011.b:0 "It's mine"
  ftr_envoy_extra_money_result_tt:0 "Extra Income"
  ftr_envoy_extra_money_result_content_tt:0 "he trade activities of the Special Envoy [secondary_actor.GetShortUIName] in the capital of [recipient.GetShortUIName] yielded additional results."
 
- ftr_councillor_event.0012.t:0 "Trading Tycoon"
- ftr_councillor_event.0012.desc:0 "The trade activities of the Special Envoy [secondary_actor.GetShortUIName] in the capital of [recipient.GetShortUIName] have been very successful and profitable."
- ftr_councillor_event.0012.a:0 "Return With Full Load"
- ftr_envoy_trade_succ_result_tt:0 "Trading Tycoon"
- ftr_envoy_trade_succ_result_content_tt:0 "The trade activities of the Special Envoy [secondary_actor.GetShortUIName] in the capital of [recipient.GetShortUIName] have been very successful and profitable."
 
- ftr_councillor_event.0013.t:0 "Suspected Spy"
- ftr_councillor_event.0013.desc:0 "The trade activities of the Special Envoy [secondary_actor.GetShortUIName] in the capital of [recipient.GetShortUIName] are suspicious, and [secondary_actor.GetShortUIName] has been reported to be engaged in espionage."
- ftr_councillor_event.0013.a:0 "Arrest [secondary_actor.GetHerHim]"
- ftr_councillor_event.0013.b:0 "Give [secondary_actor.GetHerHim] a warn"
- ftr_envoy_suspect_spy_result_1_tt:0 "Suspected Spy"
- ftr_envoy_suspect_spy_result_1_content_tt:0 "The Special Envoy [secondary_actor.GetShortUIName] was arrested for trade activities in the capital of [recipient.GetShortUIName] that were reported as espionage."
  ftr_envoy_suspect_spy_result_2_tt:0 "Suspected Spy"
- ftr_envoy_suspect_spy_result_2_content_tt:0 "Envoy [secondary_actor.GetShortUIName] trade activities in the capital of [recipient.GetShortUIName] were reported as espionage, but [recipient.GetShortUIName] only gave a verbal warning."
 
- ftr_councillor_event.0015.t:0 "Obtain Trade Secrets"
- ftr_councillor_event.0015.desc:0 "In trading with [secondary_actor.GetShortUIName] and its assistants, [recipient.GetShortUIName] accidentally learned some business intelligence about [actor.GetShortUIName]."
- ftr_councillor_event.0015.a:0 "Good"
 
- ftr_councillor_event.0016.t:0 "Tight-lipped"
- ftr_councillor_event.0016.desc:0 "[recipient.GetShortUIName] failed to obtain any useful information in its trade with [secondary_actor.GetShortUIName] and its assistants."
- ftr_councillor_event.0016.a:0 "Forget about it"
 
  ftr_councillor_event.0017.t:0 "Irrefutable"
  ftr_councillor_event.0017.desc:0 "When discussing theological issues with [secondary_actor.GetShortUIName], [recipient.GetShortUIName] couldn't help but be convinced by [secondary_actor.GetHerHis] words. I have to admit that what [secondary_actor.GetSheHe] said makes a lot of sense."
@@ -643,8 +614,4 @@
  ftr_envoy_ally_result_tt:0 "Forge Alliances"
  ftr_envoy_ally_result_content_tt:0 "The friendly visit of the Envoy [secondary_actor.GetShortUIName] in the capital of [recipient.GetShortUIName] was fruitful, and finally [actor.GetShortUIName] and [recipient.GetShortUIName] concluded a covenant."
 
- ftr_councillor_event.0021.t:0 "Caravan Robbed"
- ftr_councillor_event.0021.desc:0 "[secondary_actor.GetShortUIName]'s business activities in the capital of [recipient.GetShortUIName] were progressing smoothly, but an accident occurred midway. The caravan was slaughtered by robbers, and [secondary_actor.GetShortUIName] was unfortunately killed. There is evidence that [recipient.GetShortUIName] was also involved, with the aim of robbing the caravan's assets."
- ftr_councillor_event.0021.a:0 "Maybe it was just an accident"
- ftr_councillor_event.0021.b:0 "I don't believe the claims of [recipient.GetShortUIName]!"
 

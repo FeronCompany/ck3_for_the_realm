@@ -12,6 +12,21 @@ on_title_gain = {
 	}
 }
 
+# 求值域：新君（on_title_gain 的 root）。设置即位窗口标记（05 §2.1）。
+ftr_coup_window_set_newreign_effect = {
+	trigger = {
+		scope:title ?= { tier >= tier_kingdom }
+		is_independent_ruler = yes
+		primary_title ?= scope:title
+	}
+	effect = {
+		add_character_flag = {
+			flag = ftr_coup_window_newreign
+			years = ftr_coup_window_newreign_years_value
+		}
+	}
+}
+
 # 非死亡权力交接的朝堂故事转移守卫。
 # 作用域（官方 on_title_gain）：root = 新 holder，scope:title = 易主的头衔，
 # scope:previous_holder = 前 holder（可能已死）。

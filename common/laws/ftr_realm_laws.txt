@@ -29,6 +29,10 @@ imperial_bureaucracy_0 = {
 	law_group_type = imperial_bureaucracy
 	index = 0
 
+	requires_approve = {
+		always = no
+	}
+
 	modifier = {
 		belligerent_opinion = -10
 		barons_and_minor_landholders_opinion = 20
@@ -73,6 +77,10 @@ imperial_bureaucracy_0 = {
 imperial_bureaucracy_1 = {
 	law_group_type = imperial_bureaucracy
 	index = 1
+
+	requires_approve = {
+		always = no
+	}
 
 	modifier = {
 		belligerent_opinion = 5
@@ -171,6 +179,10 @@ imperial_bureaucracy_1 = {
 imperial_bureaucracy_2 = {
 	law_group_type = imperial_bureaucracy
 	index = 2
+
+	requires_approve = {
+		always = no
+	}
 
 	modifier = {
 		belligerent_opinion = 10
@@ -271,6 +283,10 @@ imperial_bureaucracy_2 = {
 imperial_bureaucracy_3 = {
 	law_group_type = imperial_bureaucracy
 	index = 3
+
+	requires_approve = {
+		always = no
+	}
 
 	modifier = {
 		belligerent_opinion = 15

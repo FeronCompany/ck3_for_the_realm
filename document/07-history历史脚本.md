@@ -1,4 +1,4 @@
-# 07 history 历史脚本
+﻿# 07 history 历史脚本
 
 > `history/` 是唯一使用**时间轴范式**（基线 + 日期覆盖块）的目录；本篇覆盖角色 / 头衔 / 省份 / 文化四类历史文件与组织约定。
 
@@ -185,9 +185,9 @@ graph LR
 
 ```paradox
 k_france = {
-	867.1.1 = { change_development_level = 5 }
-	1066.1.1 = { change_development_level = 8 }
-	1178.1.1 = { change_development_level = 24 }
+	867.1.1 = { change_prosperity_level = 5 }
+	1066.1.1 = { change_prosperity_level = 8 }
+	1178.1.1 = { change_prosperity_level = 24 }
 
 	#Merovingians
 	481.1.1 = {
@@ -207,8 +207,8 @@ k_france = {
 
 ```mermaid
 graph TD
-    T["k_france = { }"] --> D1["867.1.1<br/>change_development_level = 5"]
-    T --> D2["1066.1.1<br/>change_development_level = 8"]
+    T["k_france = { }"] --> D1["867.1.1<br/>change_prosperity_level = 5"]
+    T --> D2["1066.1.1<br/>change_prosperity_level = 8"]
     T --> D3["481.1.1<br/>holder = 168673<br/>name = WEST_FRANCIA<br/>succession_laws = { male_only_law }"]
     T --> D4["511.11.27<br/>holder = 168681"]
     T --> D5["561.11.29<br/>holder = 168689"]
@@ -231,7 +231,7 @@ graph TD
 | `succession_laws = { ... }` | 继承法 |
 | `government = X` | 政体 |
 | `capital = c_xxx` | 首都 |
-| `change_development_level = N` | 发展度 |
+| `change_prosperity_level = N` | 繁荣度（1.21 前称「发展度」） |
 | `heir = <char_id>` | 指定继承人 |
 | `destroy_title_if_invalid_holder = yes` | 持有者非法则销毁 |
 
@@ -335,7 +335,7 @@ duchy_capital_building = X		# Builds the capital duchy building X (only for duch
 | `special_building_slot = X` | 特殊建筑槽位 |
 | `special_building = X` | 特殊建筑（含实际建造） |
 | `duchy_capital_building = X` | 公国首府建筑 |
-| `change_development_level = N` | 发展度 |
+| `change_prosperity_level = N` | 繁荣度（1.21 前称「发展度」） |
 | `title = c_xxx` | 关联头衔 |
 
 ---
@@ -463,10 +463,10 @@ ftr_my_historical_char = {
 k_my_kingdom = {
 	867.1.1 = {
 		holder = ftr_my_historical_char
-		change_development_level = 10
+		change_prosperity_level = 10
 		succession_laws = { male_only_law }
 	}
-	1066.1.1 = { change_development_level = 20 }
+	1066.1.1 = { change_prosperity_level = 20 }
 }
 
 # ── history/provinces/ftr_provinces.txt ──

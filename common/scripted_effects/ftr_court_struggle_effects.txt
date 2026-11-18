@@ -2187,7 +2187,7 @@ ftr_coup_window_refresh_effect = {
 			}
 		}
 		if = {
-			limit = { is_excommunicated = yes }
+			limit = { has_trait = excommunicated }
 			add_character_flag = {
 				flag = ftr_coup_window_excommunicated
 				years = ftr_coup_window_excommunicated_years_value
@@ -2244,21 +2244,6 @@ ftr_coup_window_dispatch_one_effect = {
 			scope:ftr_coup_window_candidate ?= {
 				trigger_event = { id = $EVENT$  days = 2 }
 			}
-		}
-	}
-}
-
-# 求值域：新君（on_title_gain 的 root）。设置即位窗口标记（05 §2.1）。
-ftr_coup_window_set_newreign_effect = {
-	trigger = {
-		scope:title ?= { tier >= tier_kingdom }
-		is_independent_ruler = yes
-		primary_title ?= scope:title
-	}
-	effect = {
-		add_character_flag = {
-			flag = ftr_coup_window_newreign
-			years = ftr_coup_window_newreign_years_value
 		}
 	}
 }

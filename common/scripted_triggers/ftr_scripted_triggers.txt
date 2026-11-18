@@ -24,7 +24,7 @@ can_keep_single_heir_succession_law_trigger = {
 ftr_coup_monarch_away_trigger = {
 	OR = {
 		is_travelling = yes
-		is_leading_army = yes
+		is_commanding_army = yes
 		AND = {
 			exists = capital_province
 			NOT = { location = capital_province }

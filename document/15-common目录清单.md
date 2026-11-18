@@ -462,7 +462,20 @@ graph TD
 
 ## 19. `.info` 文件清单的作用
 
-`common/` 下共 **138 个 `.info` 文件**，它们是**官方自带的语法文档**，是学习 P 语言最权威的一手资料。
+`common/` 下共 **176 个 `.info` 文件**（CK3 1.21 实测；1.20 为 152），它们是**官方自带的语法文档**，是学习 P 语言最权威的一手资料。
+
+### 19.1 1.21 新增/大改目录（原版已内置，勿重复造轮子）
+
+| 目录 | 内容 | 关键点 |
+|---|---|---|
+| `trade_tasks/` | 贸易负责人任务 | 配合政体规则 `trade_post` 使用 |
+| `trade_goods/` | 44 种贸易商品 / 20 个类别 | 潜在商品按伯爵领头衔定义 |
+| `road_types/`、`road_modifiers/` | 道路等级与道路修正 | `set_road_tier`、`add_road_modifier`、可热重载 |
+| `districts/` | 区划（district）与槽位 | `has_free_district_slot`、`add_regular_district`；建筑触发多在区划作用域 |
+| 议会相关 | 法律表决 | 配合法律 `requires_approve`、`on_assembly_vote_started/_ended` |
+
+> 1.21 的原版贸易是**真实系统**（贸易市场 / 路线 / 垄断 / 通行费），Mod 侧不要再自建"模拟贸易收益"。
+
 
 部分重点 `.info`：
 

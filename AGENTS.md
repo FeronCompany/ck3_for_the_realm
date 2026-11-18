@@ -11,8 +11,8 @@
 | 项 | 值 |
 |---|---|
 | Mod 名 | For The Realm（中文名：**朝野纷争**） |
-| 版本 | `A.M.6`（见 `descriptor.mod`） |
-| 支持游戏版本 | **CK3 1.20.\***，脚本已按 1.20 全面适配 |
+| 版本 | `A.M.9`（见 `descriptor.mod`） |
+| 支持游戏版本 | **CK3 1.21.\***，脚本已按 1.21 全面适配 |
 | 定位 | 领地管理 + 个人生活（行政制优化 / 派系内战 / 交互 / 计谋 / 决议 / 特质） |
 | 仓库 | https://github.com/FeronCompany/ck3_for_the_realm |
 | Steam | `remote_file_id = 2891075410` |
@@ -437,7 +437,7 @@ python tools/validate_scripts.py --no-ref
 4. 在 game/localization/english/ 里搜同名键，理解语义
 ```
 
-> 1.20 的 `game/common/` 下共 **152 个 `.info`** 文件，是 Paradox 官方自带的语法文档（数量随版本变化，以实际目录为准）。
+> 1.21 的 `game/common/` 下共 **176 个 `.info`** 文件，是 Paradox 官方自带的语法文档（数量随版本变化，以实际目录为准）。
 
 ---
 
@@ -475,4 +475,4 @@ python tools/validate_scripts.py --no-ref
 
 ---
 
-*最后更新：基于 CK3 1.20.0.4 与 For The Realm A.M.6*
+*最后更新：基于 CK3 1.21 "Florin" 与 For The Realm A.M.9*

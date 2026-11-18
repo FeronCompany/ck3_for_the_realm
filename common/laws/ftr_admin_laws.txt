@@ -81,7 +81,7 @@ admin_army_law_1 = {
 	modifier = {
 		levy_size = -0.1
 		men_at_arms_title_limit = 5
-		tax_mult = 0.1
+		all_tax_mult = 0.1
 	}
 
 	can_keep = {
@@ -147,7 +147,7 @@ admin_army_law_2 = {
 	modifier = {
 		levy_size = -0.3
 		men_at_arms_title_limit = 10
-		tax_mult = 0.2
+		all_tax_mult = 0.2
 	}
 
 	can_keep = {

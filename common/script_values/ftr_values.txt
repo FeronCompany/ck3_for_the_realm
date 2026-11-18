@@ -87,7 +87,7 @@ ftr_buy_favor_cost_value = {
 ftr_land_price_value = {
 	value = 200
 	add = {
-		value = scope:target.development_level
+		value = scope:target.prosperity_level
 		multiply = 40
 	}
 }
@@ -162,7 +162,7 @@ ftr_buy_vassal_cost_value = {
 ftr_province_fund_value = {
 	value = 50
 	add = {
-		value = scope:unlucky_county.development_level
+		value = scope:unlucky_county.prosperity_level
 		multiply = 10
 	}
 }
@@ -276,89 +276,6 @@ ftr_get_luck_point = {
 	else = {
 		value = 0
 	}
-}
-
-ftr_trade_income_liege_share = 0.8
-ftr_trade_income_envoy_share = 0.2
-ftr_trade_income_value = {
-	value = 10
-	add = {
-		value = 2.5
-		multiply = {
-			value = scope:secondary_actor.stewardship
-			multiply = 0.8
-			add = 2
-		}
-		multiply = {
-			# 无首都（无地角色）时退化为 dev=0 的等价兜底值，避免空作用域
-			value = 15
-			if = {
-				limit = { exists = scope:recipient.capital_county }
-				add = {
-					value = scope:recipient.capital_county.development_level
-					multiply = 0.80
-				}
-			}
-		}
-		# 任一方无首都省份（无地角色）时跳过距离系数；否则 squared_distance 会报空作用域
-		if = {
-			limit = {
-				exists = scope:recipient.capital_province
-				exists = scope:actor.capital_province
-			}
-			multiply = {
-				value = "scope:recipient.capital_province.squared_distance(scope:actor.capital_province)"
-				divide = squared_distance_large
-				multiply = 0.6
-				add = 0.4
-			}
-		}
-	}
-	multiply = scope:secondary_actor.ftr_get_luck_point
-}
-ftr_trade_income_expected_value = {
-	value = 10
-	add = {
-		value = 2.5
-		multiply = {
-			value = scope:secondary_actor.stewardship
-			multiply = 0.8
-			add = 2
-		}
-		multiply = {
-			# 无首都（无地角色）时退化为 dev=0 的等价兜底值，避免空作用域
-			value = 15
-			if = {
-				limit = { exists = scope:recipient.capital_county }
-				add = {
-					value = scope:recipient.capital_county.development_level
-					multiply = 0.80
-				}
-			}
-		}
-		# 任一方无首都省份（无地角色）时跳过距离系数；否则 squared_distance 会报空作用域
-		if = {
-			limit = {
-				exists = scope:recipient.capital_province
-				exists = scope:actor.capital_province
-			}
-			multiply = {
-				value = "scope:recipient.capital_province.squared_distance(scope:actor.capital_province)"
-				divide = squared_distance_large
-				multiply = 0.6
-				add = 0.4
-			}
-		}
-	}
-	multiply = 0.6
-}
-ftr_trade_income_expected_liege_share_value = {
-	value = ftr_trade_income_expected_value
-	multiply = ftr_trade_income_liege_share
-}
-ftr_trade_income_expected_envoy_share_value = {
-	value = ftr_trade_income_expected_value
-	multiply = ftr_trade_income_envoy_share
 }
 
 get_initial_debate_strength = {

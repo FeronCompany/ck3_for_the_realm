@@ -44,6 +44,14 @@ For The Realm (朝野纷争) —— P 语言语法快速校验脚本
      * 金钱转移用 pay_short_term_gold / pay_long_term_gold（付款者作用域 + target），
        不用「扣一方 + 加另一方」的手写配对 → 警告
      * add_opinion 的 target 不得为 this → 警告
+  14. 1.21 改写约束（见 9F）：
+     * development_level / development_growth_factor / change_development_level /
+       affected_by_development → 一律改 prosperity_* → Error（旧名静默失效）
+     * county_opinion_add / different_faith_county_opinion_mult /
+       monthly_county_control_growth_factor / tax_mult / monthly_income_per_piety_level
+       → 1.21 已重命名 → Error
+     * county_modifier_development_negative 贴图、add_clan_unity_interaction_effect、
+       has_ongoing_construction → Error（改名/拆分，对照表见 AGENTS.md §1.2）
 
 用法：
     python tools/validate_scripts.py --game-path "…/game"   # 全量 + 引用白名单
@@ -931,6 +939,48 @@ def check_engine_traps(path, text):
                 break
 
 
+# ---------- 9F. 1.21 改名/移除的标识符（静默失效，必须拦截） ----------
+# 依据：CK3 1.21 把「发展度」整体换成「繁荣」，并重命名/移除了若干县域与税类修正。
+# 旧名不会报错，只是效果归零或条件恒假，因此必须在提交前静态拦截。
+# 完整对照表见 AGENTS.md §1.2、document/04、document/03 §5.5。
+_121_RENAMED = [
+    # (旧名, 匹配正则, 新名说明)
+    ("development_level", r"\bdevelopment_level\b", "prosperity_level"),
+    ("development_growth_factor", r"\bdevelopment_growth_factor\b", "prosperity_growth_factor"),
+    ("change_development_level", r"\bchange_development_level\b", "change_prosperity_level"),
+    ("affected_by_development", r"\baffected_by_development\b", "affected_by_prosperity"),
+    ("county_opinion_add", r"(?<![A-Za-z0-9_])county_opinion_add\b", "popular_opinion_add"),
+    ("different_faith_county_opinion_mult", r"\bdifferent_faith_county_opinion_mult\b",
+     "different_faith_popular_opinion_mult"),
+    ("monthly_county_control_growth_factor", r"\bmonthly_county_control_growth_factor\b",
+     "monthly_control_change_mult（或 _when_above_baseline_mult / _when_below_baseline_mult）"),
+    ("tax_mult", r"(?<![A-Za-z0-9_])tax_mult(?![A-Za-z0-9_])",
+     "all_tax_mult（或按税类 *_tax_mult）"),
+    ("monthly_income_per_piety_level", r"\bmonthly_income_per_piety_level\b",
+     "generic_tax_per_piety_level"),
+    ("county_modifier_development_negative", r"\bcounty_modifier_development_negative\b",
+     "county_modifier_prosperity_negative"),
+    ("add_clan_unity_interaction_effect", r"\badd_clan_unity_interaction_effect\b",
+     "add_house_unity_interaction_effect"),
+    ("has_ongoing_construction", r"\bhas_ongoing_construction\b",
+     "has_ongoing_holding_construction / has_ongoing_trade_post_construction"),
+]
+
+_121_RENAMED_RE = [(name, re.compile(pat), new) for name, pat, new in _121_RENAMED]
+
+
+def check_121_renames(path, text):
+    """1.21 已改名/移除的标识符仍被使用 → Error（旧名静默失效）。"""
+    for i, raw in enumerate(text.splitlines(), start=1):
+        code = _code(raw)
+        if not code.strip():
+            continue
+        for name, rx, new in _121_RENAMED_RE:
+            if rx.search(code):
+                err(path, i,
+                    f"1.21 已改名/移除：{name} —— 旧名静默失效，应改用 {new}")
+
+
 # ---------- 9E. 孤儿事件（全局，仅在校验整个 mod 时跑） ----------
 def check_orphan_events(root):
     """事件定义了但全 mod 无人引用 → 警告（引擎亦会在加载期报 orphaned）。"""
@@ -1172,6 +1222,7 @@ def main():
             check_bad_patterns(path, text)
             check_engine_traps(path, text)
             check_120_rules(path, text)
+            check_121_renames(path, text)
             if not args.no_naming:
                 check_naming_and_override(path, text)
             if GAME_PATH and not args.no_ref:

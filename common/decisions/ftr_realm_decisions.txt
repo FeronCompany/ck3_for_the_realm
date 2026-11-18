@@ -342,7 +342,7 @@ ftr_settle_the_steppe_decision = { # for unindependent Nomad
 		custom_tooltip = nomad_holdings_convert_tt
 		custom_tooltip = nomad_vassals_convert_tt
 		custom_tooltip = buildings_based_on_herd_tt
-		custom_tooltip = development_based_on_herd_tt
+		custom_tooltip = prosperity_based_on_herd_tt
 		
 		hidden_effect = {
 			#Nuke tribal authorities.
@@ -623,7 +623,7 @@ ftr_settle_the_steppe_decision = { # for unindependent Nomad
 								is_coastal_county = yes
 							}
 						}
-						change_development_level = 1
+						change_prosperity_level = 1
 					}
 					save_scope_value_as = {
 						name = development_herd_value
@@ -657,7 +657,7 @@ ftr_settle_the_steppe_decision = { # for unindependent Nomad
 								is_coastal_county = yes
 							}
 						}
-						change_development_level = 1
+						change_prosperity_level = 1
 					}
 					save_scope_value_as = {
 						name = development_herd_value

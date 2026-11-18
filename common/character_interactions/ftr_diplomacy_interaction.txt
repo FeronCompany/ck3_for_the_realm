@@ -424,18 +424,6 @@ ftr_send_envoy_interaction = {
 		localization = ftr_envoy_improve_relation_tt
 		starts_enabled = { always = yes	}
 	}
-	send_option = { # 促进贸易
-		is_valid = {
-			custom_description = {
-				text = ftr_orgnized_trade_recently_tt
-				scope:actor = {
-					NOT = { has_character_flag = ftr_orgnized_trade_recently }
-				}
-			}
-		}
-		flag = ftr_envoy_trade
-		localization = ftr_envoy_trade_tt
-	}
 	send_option = { # 敲诈威胁
 		flag = ftr_envoy_threat
 		localization = ftr_envoy_threat_tt
@@ -468,35 +456,6 @@ ftr_send_envoy_interaction = {
 			save_scope_value_as = {
 				name = ftr_envoy_task_scope
 				value = 1
-			}
-		}
-		else_if = {
-			limit = { scope:ftr_envoy_trade = yes }
-			save_scope_value_as = {
-				name = ftr_envoy_task_scope
-				value = 2
-			}
-			custom_description = {
-				text = ftr_trade_task_total_expected_income_tt
-				value = ftr_trade_income_expected_value
-			}
-			custom_description = {
-				text = ftr_trade_task_liege_expected_income_tt
-				value = ftr_trade_income_expected_liege_share_value
-				subject = scope:actor
-			}
-			custom_description = {
-				text = ftr_trade_task_envoy_expected_income_tt
-				value = ftr_trade_income_expected_envoy_share_value
-				subject = scope:secondary_actor
-			}
-			hidden_effect = {
-				scope:actor = {
-					add_character_flag = {
-						flag = ftr_orgnized_trade_recently
-						months = 12
-					}
-				}
 			}
 		}
 		else_if = {
@@ -650,20 +609,6 @@ ftr_send_envoy_interaction = {
 				}
 			}
 			scope:ftr_envoy_threat = yes
-		}
-		modifier = { # 搞钱
-			add = 30
-			scope:actor = {
-				OR = {
-					gold < 500
-					has_trait = greedy
-					has_trait = diligent
-					has_trait = ambitious
-					has_trait = avaricious
-				}
-				ftr_trade_income_expected_liege_share_value > ftr_send_envoy_cost
-			}
-			scope:ftr_envoy_trade = yes
 		}
 		opinion_modifier = {
 			who = scope:actor
@@ -1253,8 +1198,6 @@ ftr_request_military_intervention_interaction = {
 	ai_potential = {
 		is_adult = yes
 		is_at_war = yes
-		# 不会为正在交战的对象当援军
-		NOT = { is_at_war_with = scope:actor }
 	}
 
 	ai_set_target = {

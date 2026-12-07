@@ -1,0 +1,104 @@
+﻿
+##############################################################
+### 商人 · 脚本效果
+##############################################################
+
+# 「投资贵人」的实际收益。求值域：交互上下文（scope:actor = 商人，scope:recipient = 贵人）。
+# $SIZE$ = small / large
+# 使用功勋机制的政体（天朝制 / 贤能制 / 草原行政）给功勋；
+# 其余行政类政体给政治影响力（行政制等，见 government_has_influence）。
+ftr_patron_invest_reward_effect = {
+	if = {
+		limit = {
+			scope:recipient = {
+				government_allows = merit
+				# 顶领主的功勋不参与铨选（与原版 add_merit_if_relevant_effect 同口径），改给影响力
+				NOT = { top_liege = this }
+			}
+		}
+		scope:recipient = {
+			change_merit = {
+				value = ftr_patron_invest_merit_$SIZE$_value
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:recipient = { government_has_flag = government_has_influence } }
+		scope:recipient = {
+			change_influence = {
+				value = ftr_patron_invest_influence_$SIZE$_value
+			}
+		}
+	}
+}
+
+# 「为族人铺路」：把族人送进行政类政体，授世族头衔并建庄园。
+ftr_merchant_grant_family_estate_effect = {
+	scope:actor.suzerain ?= { save_scope_as = ftr_merchant_patron }
+	if = {
+		limit = { exists = scope:ftr_merchant_patron }
+		# 世族类型取决于「政权的政体」，不取决于某人当下的官职：
+		# 庇护者若只是封臣（例如天朝制帝国下带行政制的总督），须改取其最高领主的政体，
+		# 否则会在天朝制帝国里建出行政制世族（公爵级 + estate 庄园）。
+		if = {
+			limit = {
+				scope:ftr_merchant_patron = {
+					top_liege ?= { NOT = { this = scope:ftr_merchant_patron } }
+				}
+			}
+			scope:ftr_merchant_patron.top_liege = {
+				save_scope_as = ftr_estate_gov_giver
+			}
+		}
+		else = {
+			scope:ftr_merchant_patron = {
+				save_scope_as = ftr_estate_gov_giver
+			}
+		}
+		# 先入庇护者宫廷：受封者必须已落在该政权之内，
+		# 否则 give_noble_family_title 里的 liege 赋值会被忽略，族人直接变成独立统治者。
+		scope:ftr_merchant_patron = {
+			add_courtier = scope:recipient
+		}
+		scope:recipient = {
+			# 政体取 ftr_estate_gov_giver（决定世族层级与庄园类型），
+			# 但封君仍是庇护者本人（noble_family_suggested_liege）
+			create_noble_family_with_liege_effect = {
+				LIEGE = scope:ftr_merchant_patron
+				GOVERNMENT_GIVER = scope:ftr_estate_gov_giver
+			}
+		}
+		# 兜底：若受封后仍是独立统治者（未挂上封君），补一次宣誓效忠
+		scope:recipient = {
+			if = {
+				limit = { is_independent_ruler = yes }
+				create_title_and_vassal_change = {
+					type = swear_fealty
+					save_scope_as = ftr_estate_change
+				}
+				change_liege = {
+					liege = scope:ftr_merchant_patron
+					change = scope:ftr_estate_change
+				}
+				resolve_title_and_vassal_change = scope:ftr_estate_change
+			}
+		}
+		scope:recipient = {
+			domicile ?= { set_up_domicile_estate_effect = yes }
+		}
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = ftr_family_estate_granted_tt
+				left_icon = scope:recipient
+			}
+		}
+		scope:recipient = {
+			add_opinion = {
+				target = scope:actor
+				modifier = grateful_opinion
+				opinion = 40
+			}
+		}
+	}
+}

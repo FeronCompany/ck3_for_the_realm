@@ -45,5 +45,19 @@ ftr_coup_window_candidate_valid_trigger = {
 	}
 }
 
+# 求值域：角色。是否「无封地却可纳妾」者——商人政体，或行政类政体里
+# 只持有庄园（世族 noble_family）头衔的家主。二者都只能纳入出身寒微者。
+# 注意必须排除有实封地者：行政制总督多为家主，若只看世族头衔会把他们也判进来。
+ftr_concubine_landless_humble_trigger = {
+	is_landed = no
+	OR = {
+		government_has_flag = government_is_merchant
+		AND = {
+			government_has_mechanic = administrative
+			any_held_title = { is_noble_family_title = yes }
+		}
+	}
+}
+
 
 

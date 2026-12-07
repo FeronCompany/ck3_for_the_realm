@@ -28,7 +28,7 @@
 
  ftr_renounce_dynasty_decision:0 "<FTR>创建新宗族"
  ftr_renounce_dynasty_decision_tooltip:0 "创建一个新的宗族"
- ftr_renounce_dynasty_decision_desc:0 "作为过去宗族[ROOT.Char.GetDynasty.GetBaseName]的一份子，您的雄心壮志已经难以施展。是时候宣告众人自己与过去分道扬镳了。"
+ ftr_renounce_dynasty_decision_desc:0 "作为过去宗族[ROOT.Char.GetDynasty.GetBaseName]的一份子，您的雄心壮志已经难以施展。是时候宣告众人自己与过去分道扬镳了。\n\n新宗族将#EMP 沿用旧家族的姓氏#!；宗族本身的名称可在宗族界面标题旁点击铅笔#EMP 自定义#!（提交后不可撤销，可直接填回旧姓）。"
  ftr_renounce_dynasty_decision_confirm:0 "我的新时代"
  created_new_dynasty_desc:0 "建立新宗族"
  created_new_dynasty_text:0 "您创建了新的宗族[ROOT.Char.GetDynasty.GetBaseName]。"
@@ -155,6 +155,7 @@
  ftr_recruit_concubine_decision_tooltip:0 "从社会上搜罗美丽的臣民，让他们充实后宫"
  ftr_recruit_concubine_decision_desc:0 "我的后宫人丁还不够兴旺，有必要搜罗一些侍妾来充实一下。"
  ftr_recruit_concubine_decision_confirm:0 "开始搜索"
+ ftr_recruit_concubine_humble_only_tt:0 "无封地者（商贾，或仅有庄园头衔的世家家主）只能纳入出身寒微的女子（无头衔、无封地、无名门世家）"
 
  ftr_settle_the_steppe_decision:0 "跟随领主定居草原"
  ftr_settle_the_steppe_decision_confirm:0 "新时代在呼唤"

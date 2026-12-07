@@ -1,0 +1,13 @@
+﻿l_english:
+
+ # ===== 0001 Demand refused =====
+ ftr_tributary_event.0001.t:0 "The Tribute Talks Have Broken Down"
+ ftr_tributary_event.0001.desc:0 "They flatly refused to change suzerain. If words will not do, steel might — or we may swallow our pride for now."
+ ftr_tributary_event.0001.a:0 "Take it by force!"
+ ftr_tributary_event.0001.b:0 "Let it go, for now"
+
+ # ===== 0002 The old suzerain decides =====
+ ftr_tributary_event.0002.t:0 "Our Tributary Is Under Threat"
+ ftr_tributary_event.0002.desc:0 "A neighbour is forcing our tributary to switch its allegiance by arms. Whether we march for them is ours to decide."
+ ftr_tributary_event.0002.a:0 "March to their aid"
+ ftr_tributary_event.0002.b:0 "Stay out of it"

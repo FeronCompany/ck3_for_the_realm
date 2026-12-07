@@ -745,81 +745,10 @@ ftr_decision_events.0012 = {
 
 	immediate = {
 		hidden_effect = {
-			create_character = {
-				location = root.location
-				random_culture = {
-					root.culture = {
-						trigger = { always = yes }
-					}
-					root.location.culture = {
-						trigger = { exists = root.location.culture }
-					}
-				}
-				faith = root.faith
-				rite = root.rite
-				dynasty = generate
-				gender = female
-				age = { 16 20 }
-				random_traits = yes
-				random_traits_list = {
-					beauty_good_1 = { weight = { base = 60 } }
-					beauty_good_2 = { weight = { base = 30 } }
-					beauty_good_3 = { weight = { base = 10 } }
-				}
-				after_creation = {
-					save_scope_as = potential_concubine_a
-				}
-			}
-			create_character = {
-				location = root.location
-				random_culture = {
-					root.culture = {
-						trigger = { always = yes }
-					}
-					root.location.culture = {
-						trigger = { exists = root.location.culture }
-					}
-				}
-				faith = root.faith
-				rite = root.rite
-				dynasty = generate
-				gender = female
-				age = { 16 20 }
-				random_traits = yes
-				random_traits_list = {
-					beauty_good_1 = { weight = { base = 60 } }
-					beauty_good_2 = { weight = { base = 30 } }
-					beauty_good_3 = { weight = { base = 10 } }
-				}
-				after_creation = {
-					save_scope_as = potential_concubine_b
-				}
-			}
-			create_character = {
-				location = root.location
-				random_culture = {
-					root.culture = {
-						trigger = { always = yes }
-					}
-					root.location.culture = {
-						trigger = { exists = root.location.culture }
-					}
-				}
-				faith = root.faith
-				rite = root.rite
-				dynasty = generate
-				gender = female
-				age = { 16 20 }
-				random_traits = yes
-				random_traits_list = {
-					beauty_good_1 = { weight = { base = 60 } }
-					beauty_good_2 = { weight = { base = 30 } }
-					beauty_good_3 = { weight = { base = 10 } }
-				}
-				after_creation = {
-					save_scope_as = potential_concubine_c
-				}
-			}
+			# 无封地者（商人 / 仅有庄园头衔的行政制家主）生成寒门女子（dynasty = none）
+			ftr_concubine_candidate_effect = { GENDER = female SCOPE = a }
+			ftr_concubine_candidate_effect = { GENDER = female SCOPE = b }
+			ftr_concubine_candidate_effect = { GENDER = female SCOPE = c }
 		}
 	}
 
@@ -912,81 +841,10 @@ ftr_decision_events.0013 = {
 
 	immediate = {
 		hidden_effect = {
-			create_character = {
-				location = root.location
-				random_culture = {
-					root.culture = {
-						trigger = { always = yes }
-					}
-					root.location.culture = {
-						trigger = { exists = root.location.culture }
-					}
-				}
-				faith = root.faith
-				rite = root.rite
-				dynasty = generate
-				gender = male
-				age = { 16 20 }
-				random_traits = yes
-				random_traits_list = {
-					beauty_good_1 = { weight = { base = 60 } }
-					beauty_good_2 = { weight = { base = 30 } }
-					beauty_good_3 = { weight = { base = 10 } }
-				}
-				after_creation = {
-					save_scope_as = potential_concubine_a
-				}
-			}
-			create_character = {
-				location = root.location
-				random_culture = {
-					root.culture = {
-						trigger = { always = yes }
-					}
-					root.location.culture = {
-						trigger = { exists = root.location.culture }
-					}
-				}
-				faith = root.faith
-				rite = root.rite
-				dynasty = generate
-				gender = male
-				age = { 16 20 }
-				random_traits = yes
-				random_traits_list = {
-					beauty_good_1 = { weight = { base = 60 } }
-					beauty_good_2 = { weight = { base = 30 } }
-					beauty_good_3 = { weight = { base = 10 } }
-				}
-				after_creation = {
-					save_scope_as = potential_concubine_b
-				}
-			}
-			create_character = {
-				location = root.location
-				random_culture = {
-					root.culture = {
-						trigger = { always = yes }
-					}
-					root.location.culture = {
-						trigger = { exists = root.location.culture }
-					}
-				}
-				faith = root.faith
-				rite = root.rite
-				dynasty = generate
-				gender = male
-				age = { 16 20 }
-				random_traits = yes
-				random_traits_list = {
-					beauty_good_1 = { weight = { base = 60 } }
-					beauty_good_2 = { weight = { base = 30 } }
-					beauty_good_3 = { weight = { base = 10 } }
-				}
-				after_creation = {
-					save_scope_as = potential_concubine_c
-				}
-			}
+			# 无封地者（商人 / 仅有庄园头衔的行政制家主）生成寒门男子（dynasty = none）
+			ftr_concubine_candidate_effect = { GENDER = male SCOPE = a }
+			ftr_concubine_candidate_effect = { GENDER = male SCOPE = b }
+			ftr_concubine_candidate_effect = { GENDER = male SCOPE = c }
 		}
 	}
 

@@ -70,6 +70,14 @@ ftr_renounce_dynasty_decision = {
 				flag = flag_ftr_create_new_dynasty
 			}
 		}
+		# 直接把玩家送进宗族界面：标题旁的铅笔即可自定义宗族名与徽章
+		# 注：不可用 is_local_player（界面触发器，禁止在决议效果域读取），用 is_ai 判定
+		if = {
+			limit = { is_ai = no }
+			open_view = {
+				view = dynasty_house_view
+			}
+		}
 		if = {
 			limit = { has_trait = disinherited }
 			remove_trait = disinherited

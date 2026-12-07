@@ -21,3 +21,30 @@ ftr_tributary_warlord = {
 		default_tributary_taxes
 	}
 }
+
+##############################################################
+### 转移朝贡契约组 —— 通过「要求转移朝贡」或朝贡战争夺取来的朝贡国
+### 建立：start_tributary = { contract_group = ftr_tributary_transfer }；判定：has_subject_contract_group
+### 义务只有贡金，取中性档（level 1）；允许再次被和平转移（可自由脱身）。
+##############################################################
+ftr_tributary_transfer = {
+	is_tributary = yes
+
+	suzerain_line_type = line_suzerain
+	tributary_line_type = line_tributary
+
+	should_show_as_suzerain_realm_name = yes
+	should_show_as_suzerain_realm_color = yes
+
+	is_valid_tributary_contract = {
+		is_landed = yes
+	}
+
+	tributary_can_break_free = {
+		always = yes
+	}
+
+	contracts = {
+		default_tributary_taxes
+	}
+}

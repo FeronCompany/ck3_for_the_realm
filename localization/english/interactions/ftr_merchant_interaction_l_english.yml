@@ -1,0 +1,29 @@
+﻿l_english:
+
+ # ===== ④ Invest in a Magnate =====
+ ftr_patron_invest_interaction:0 "<FTR> Invest in a Magnate"
+ ftr_patron_invest_interaction_desc:0 "Pour coin into a magnate's career: in realms using [merit|E] (Celestial, Meritocratic and the like) his merit rises, while in administrative realms his [influence|E] grows. How he spends that capital is his business — we only ask him to remember the favour. On acceptance you gain a [weak_hook|E] on him."
+ ftr_patron_invest_interaction_text:0 "A merchant offers to fund your career"
+ ftr_patron_invest_interaction.accept.tt:0 "He gladly took the money"
+ ftr_patron_invest_interaction.decline.tt:0 "He politely declined the money"
+ ftr_patron_invest_accepted_desc:0 "He took the money, and his path through the offices is smoother for it — you now hold a [weak_hook|E] on him."
+ ftr_patron_invest_declined_desc:0 "He would not touch the money, and owes you nothing."
+ ftr_patron_invest_options_tt:0 "Size of the investment"
+ ftr_patron_invest_small_option:0 "A modest sum (100 gold)"
+ ftr_patron_invest_large_option:0 "A lavish bribe (250 gold)"
+ FTR_PATRON_INVEST_SAME_DYNASTY:0 "Same dynasty: $VALUE|=+0$"
+ FTR_PATRON_INVEST_GREEDY:0 "Greedy: $VALUE|=+0$"
+ FTR_PATRON_INVEST_HONORABLE:0 "Unbendingly honourable: $VALUE|=+0$"
+ FTR_PATRON_INVEST_JUST:0 "Just: $VALUE|=+0$"
+ FTR_PATRON_INVEST_STATUS:0 "Rank and means: $VALUE|=+0$"
+ FTR_PATRON_INVEST_LIKES_ME:0 "Likes me: $VALUE|=+0$"
+ FTR_PATRON_INVEST_HATES_ME:0 "Resents me: $VALUE|=+0$"
+ ftr_patronage_hook:0 "Merchant's Favour"
+
+ # ===== ⑤ Pave the Way for a Kinsman =====
+ ftr_patron_family_estate_interaction:0 "<FTR> Pave the Way for a Kinsman"
+ ftr_patron_family_estate_interaction_desc:0 "Fund a courtier kinsman without inheritance rights to be enfeoffed as a noble family in the administrative realm of your patron, becoming the master of a manor. He will split off into a cadet branch and head it. Only possible for your own courtiers, and when your patron (or his top liege) rules an administrative realm."
+ ftr_patron_family_estate_interaction_text:0 "A merchant offers to buy his kinsman a manor"
+ ftr_patron_family_estate_interaction.accept.tt:0 "Your kinsman accepted the arrangement"
+ ftr_patron_family_estate_needs_gold_tt:0 "Requires 300 gold"
+ ftr_family_estate_granted_tt:0 "A kinsman has been enfeoffed as a noble family"

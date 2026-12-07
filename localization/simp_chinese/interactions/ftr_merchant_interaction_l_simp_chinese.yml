@@ -1,0 +1,29 @@
+﻿l_simp_chinese:
+
+ # ===== ④ 投资贵人 =====
+ ftr_patron_invest_interaction:0 "<FTR>投资贵人"
+ ftr_patron_invest_interaction_desc:0 "以重金为一位贵人「输血」，替他在官场上铺路：使用[merit|E]机制的政体（天朝制、贤能制等）里直接抬高其功勋，行政制等政体里则抬高其[influence|E]。至于他怎么使用这份资本，我们不闻不问——只求他记住这份人情。对方接受后你将获得对其的[weak_hook|E]。"
+ ftr_patron_invest_interaction_text:0 "有商人愿为主公的前程出资"
+ ftr_patron_invest_interaction.accept.tt:0 "他欣然收下了这笔钱"
+ ftr_patron_invest_interaction.decline.tt:0 "他婉拒了这笔钱"
+ ftr_patron_invest_accepted_desc:0 "他收下了这笔钱，官场上的路也顺畅了几分——你已获得对其的[weak_hook|E]。"
+ ftr_patron_invest_declined_desc:0 "他没接这笔钱，也没欠下任何人情。"
+ ftr_patron_invest_options_tt:0 "出资规格"
+ ftr_patron_invest_small_option:0 "小额资助（100 金）"
+ ftr_patron_invest_large_option:0 "重金疏通（250 金）"
+ FTR_PATRON_INVEST_SAME_DYNASTY:0 "同宗同族：$VALUE|=+0$"
+ FTR_PATRON_INVEST_GREEDY:0 "贪财：$VALUE|=+0$"
+ FTR_PATRON_INVEST_HONORABLE:0 "刚正不阿：$VALUE|=+0$"
+ FTR_PATRON_INVEST_JUST:0 "公正：$VALUE|=+0$"
+ FTR_PATRON_INVEST_STATUS:0 "地位与家底：$VALUE|=+0$"
+ FTR_PATRON_INVEST_LIKES_ME:0 "与我交好：$VALUE|=+0$"
+ FTR_PATRON_INVEST_HATES_ME:0 "与我交恶：$VALUE|=+0$"
+ ftr_patronage_hook:0 "商人恩情"
+
+ # ===== ⑤ 为族人铺路 =====
+ ftr_patron_family_estate_interaction:0 "<FTR>为族人铺路"
+ ftr_patron_family_estate_interaction_desc:0 "出资让麾下一位没有继承权的族人，在庇护者所在的行政类政权中受封世族，成为庄园之主。该族人将因此分家立系，成为新支系的族长。仅在对方是自己廷臣、且庇护者（或其最高领主）治下为行政类政体时可行。"
+ ftr_patron_family_estate_interaction_text:0 "有商人愿出资为族人谋一份庄园"
+ ftr_patron_family_estate_interaction.accept.tt:0 "族人接受了这份安排"
+ ftr_patron_family_estate_needs_gold_tt:0 "需要 300 金币"
+ ftr_family_estate_granted_tt:0 "族人已受封世族庄园"

@@ -330,3 +330,11 @@ ftr_ceded_to_foreign_ruler_opinion = {
 	decaying = yes
 	stacking = yes
 }
+
+# 要求转移朝贡：我的朝贡国被他人挖走（旧宗主 → 新宗主）
+ftr_tributary_taken_opinion = {
+	opinion = -40
+	years = 20
+	decaying = yes
+	stacking = yes
+}

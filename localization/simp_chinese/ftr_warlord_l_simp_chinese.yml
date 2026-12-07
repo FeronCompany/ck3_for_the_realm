@@ -12,7 +12,7 @@
  ftr_warlord_secede_decision_confirm:0 "时机已到！"
  ftr_warlord_not_already_tt:0 "尚未割据"
  ftr_warlord_liege_prolonged_civil_war_tt:0 "领主身陷内战已超过五年，且至今未取得优势"
- ftr_warlord_needs_real_land_tt:0 "须有实封领地，仅有世族头衔不算"
+ ftr_warlord_needs_real_land_tt:0 "须持有实体领地：宗教领袖、骑士团、世族庄园与商团头衔都不能用于割据"
  ftr_warlord_secede_decision_effect_tt:0 "以我方与[liege|E]的[diplomacy|E]、[intrigue|E]差距进行隐藏判定，决定割据成败"
  ftr_warlord_secede_success_tt:0 "割据成功"
  ftr_warlord_secede_failure_tt:0 "割据失败，事机败露"

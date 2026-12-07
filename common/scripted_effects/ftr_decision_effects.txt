@@ -68,6 +68,14 @@ found_new_dynasty_effect = {
 		}
 	}
 	hidden_effect = {
+		# 姓氏沿用：新家族直接继承旧家族的名字，避免「创建新宗族」之后
+		# 连人物身上显示的姓氏都变成地名/随机名。
+		# 引擎允许重名，故新旧两个家族可同名。
+		# 注：宗族（dynasty）名无法由脚本动态复制旧名（set_dynasty_name 只吃静态本地化键），
+		# 只能由玩家在宗族界面自定义；此处仅保证人物显示的家族姓氏不变。
+		scope:new_house = {
+			set_house_name_from_house = scope:old_house
+		}
 		scope:hidden_founder = {
 			set_house = scope:cover_house
 		}
@@ -245,5 +253,68 @@ ftr_create_custom_hegemony_effect = {
 		set_primary_title_to = scope:new_title
 
 		trigger_event = ftr_decision_events.0100
+	}
+}
+
+# 「引荐佳丽」：生成一名候选侍妾。求值域：事件 root = 君主。
+# 参数：GENDER = female / male；SCOPE = a / b / c（决定保存的 scope 名）。
+# 无封地者（商贾，或仅有庄园头衔的行政制家主）只能引来寒门女子：
+#   dynasty = none —— 不入任何宗族、没有家族；
+# 有封地者照旧随机生成一个宗族（dynasty = generate）。
+ftr_concubine_candidate_effect = {
+	if = {
+		limit = { root = { ftr_concubine_landless_humble_trigger = yes } }
+		create_character = {
+			location = root.location
+			random_culture = {
+				root.culture = {
+					trigger = { always = yes }
+				}
+				root.location.culture = {
+					trigger = { exists = root.location.culture }
+				}
+			}
+			faith = root.faith
+			rite = root.rite
+			dynasty = none
+			gender = $GENDER$
+			age = { 16 20 }
+			random_traits = yes
+			random_traits_list = {
+				beauty_good_1 = { weight = { base = 60 } }
+				beauty_good_2 = { weight = { base = 30 } }
+				beauty_good_3 = { weight = { base = 10 } }
+			}
+			after_creation = {
+				save_scope_as = potential_concubine_$SCOPE$
+			}
+		}
+	}
+	else = {
+		create_character = {
+			location = root.location
+			random_culture = {
+				root.culture = {
+					trigger = { always = yes }
+				}
+				root.location.culture = {
+					trigger = { exists = root.location.culture }
+				}
+			}
+			faith = root.faith
+			rite = root.rite
+			dynasty = generate
+			gender = $GENDER$
+			age = { 16 20 }
+			random_traits = yes
+			random_traits_list = {
+				beauty_good_1 = { weight = { base = 60 } }
+				beauty_good_2 = { weight = { base = 30 } }
+				beauty_good_3 = { weight = { base = 10 } }
+			}
+			after_creation = {
+				save_scope_as = potential_concubine_$SCOPE$
+			}
+		}
 	}
 }

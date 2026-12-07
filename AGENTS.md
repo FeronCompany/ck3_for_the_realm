@@ -11,7 +11,7 @@
 | 项 | 值 |
 |---|---|
 | Mod 名 | For The Realm（中文名：**朝野纷争**） |
-| 版本 | `A.M.9`（见 `descriptor.mod`） |
+| 版本 | `A.N.0`（见 `descriptor.mod`） |
 | 支持游戏版本 | **CK3 1.21.\***，脚本已按 1.21 全面适配 |
 | 定位 | 领地管理 + 个人生活（行政制优化 / 派系内战 / 交互 / 计谋 / 决议 / 特质） |
 | 仓库 | https://github.com/FeronCompany/ck3_for_the_realm |
@@ -475,4 +475,4 @@ python tools/validate_scripts.py --no-ref
 
 ---
 
-*最后更新：基于 CK3 1.21 "Florin" 与 For The Realm A.M.9*
+*最后更新：基于 CK3 1.21 "Florin" 与 For The Realm A.N.0*

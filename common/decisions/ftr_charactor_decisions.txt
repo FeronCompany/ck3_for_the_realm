@@ -105,8 +105,13 @@ ftr_recruit_concubine_decision = {
 	cooldown = { years = 2 }
 	ai_check_interval = 60
 	is_shown = {
-		is_landed = yes
-		primary_title.tier >= tier_county
+		OR = {
+			is_landed = yes
+			# 无封地者也可以纳妾：商人政体，以及行政类政体里
+			# 只持有庄园（世族）头衔的家主——二者只能纳入出身寒微者。
+			ftr_concubine_landless_humble_trigger = yes
+		}
+		highest_held_title_tier >= tier_county
 		is_playable_character = yes
 		allowed_more_concubines = yes
 	}
@@ -114,6 +119,15 @@ ftr_recruit_concubine_decision = {
 	is_valid = {
 		is_adult = yes
 		fertility > 0
+		# 无封地者没有庄园之外的产业，只能引来寒门女子
+		# （事件生成的角色本就无头衔、无封地，不会牵出世家联姻）
+		trigger_if = {
+			limit = { ftr_concubine_landless_humble_trigger = yes }
+			custom_tooltip = {
+				text = ftr_recruit_concubine_humble_only_tt
+				always = yes
+			}
+		}
 	}
 
 	is_valid_showing_failures_only = {

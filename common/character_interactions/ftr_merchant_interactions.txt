@@ -1,0 +1,269 @@
+﻿
+##############################################################
+### 商人增强 · 交互
+###
+### ④ 投资贵人：商人掏钱替对方在官场上「输血」——功勋政体给功勋，
+###    行政制给政治影响力——换取对方一张弱牵制（ftr_patronage_hook）。
+### ⑤ 为族人铺路：商人把无继承权的族人送进庇护者所在的行政类政体，
+###    授世族头衔（庄园主）并建庄园；族人通常因此分家立支系。
+##############################################################
+
+######### 投资贵人 ##########
+ftr_patron_invest_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	greeting = positive
+	desc = ftr_patron_invest_interaction_desc
+	notification_text = ftr_patron_invest_interaction_text
+	cooldown_against_recipient = { years = 3 }
+	ai_maybe = yes
+	ai_frequency = 60
+	ai_targets = {
+		# AI 优先投资同宗族的人
+		ai_recipients = dynasty
+		max = 2
+	}
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+		max = 3
+	}
+
+	is_shown = {
+		scope:actor = {
+			is_capable_adult = yes
+			NOT = { is_imprisoned = yes }
+			government_has_flag = government_is_merchant
+			gold >= ftr_patron_invest_gold_small_value
+		}
+		scope:recipient = {
+			is_alive = yes
+			is_adult = yes
+			NOT = { this = scope:actor }
+			NOT = { is_at_war_with = scope:actor }
+			OR = {
+				government_allows = merit
+				government_has_flag = government_has_influence
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			gold >= ftr_patron_invest_gold_small_value
+		}
+	}
+
+	can_send = {}
+
+	options_heading = ftr_patron_invest_options_tt
+	send_option = {
+		flag = ftr_patron_invest_small
+		localization = ftr_patron_invest_small_option
+	}
+	send_option = {
+		flag = ftr_patron_invest_large
+		localization = ftr_patron_invest_large_option
+		is_valid = {
+			scope:actor = { gold >= ftr_patron_invest_gold_large_value }
+		}
+	}
+
+	on_accept = {
+		if = {
+			limit = { scope:ftr_patron_invest_small = yes }
+			scope:actor = {
+				pay_short_term_gold = {
+					target = scope:recipient
+					gold = ftr_patron_invest_gold_small_value
+				}
+			}
+			ftr_patron_invest_reward_effect = { SIZE = small }
+		}
+		if = {
+			limit = { scope:ftr_patron_invest_large = yes }
+			scope:actor = {
+				pay_short_term_gold = {
+					target = scope:recipient
+					gold = ftr_patron_invest_gold_large_value
+				}
+			}
+			ftr_patron_invest_reward_effect = { SIZE = large }
+		}
+		# 弱牵制：资助者对被资助者
+		scope:actor = {
+			add_hook = {
+				target = scope:recipient
+				type = ftr_patronage_hook
+			}
+		}
+		scope:recipient = {
+			add_opinion = {
+				target = scope:actor
+				modifier = grateful_opinion
+				opinion = 20
+			}
+		}
+		# 回执：告诉发起者对方已收下这笔钱
+		scope:actor = {
+			send_interface_message = {
+				type = event_diplomacy_good_with_text
+				title = ftr_patron_invest_interaction.accept.tt
+				desc = ftr_patron_invest_accepted_desc
+				left_icon = scope:recipient
+			}
+		}
+	}
+
+	on_decline = {
+		# 回执：告诉发起者对方拒绝了资助
+		scope:actor = {
+			send_interface_message = {
+				type = event_diplomacy_bad_with_text
+				title = ftr_patron_invest_interaction.decline.tt
+				desc = ftr_patron_invest_declined_desc
+				left_icon = scope:recipient
+			}
+		}
+	}
+
+	ai_will_do = {
+		base = -10
+		modifier = {
+			add = 30
+			scope:actor = { gold >= 1000 }
+		}
+		modifier = {
+			add = 20
+			scope:recipient = { dynasty = scope:actor.dynasty }
+		}
+		modifier = {
+			add = -20
+			scope:actor = { has_trait = content }
+		}
+	}
+
+	ai_accept = {
+		base = 40
+		modifier = {
+			add = 20
+			desc = FTR_PATRON_INVEST_SAME_DYNASTY
+			scope:recipient = { dynasty = scope:actor.dynasty }
+		}
+		modifier = {
+			add = 10
+			desc = FTR_PATRON_INVEST_GREEDY
+			scope:recipient = { has_trait = greedy }
+		}
+		modifier = {
+			add = -25
+			desc = FTR_PATRON_INVEST_HONORABLE
+			# 刚正不阿（honor 轴偏高）者耻于收受商贾的买官钱
+			scope:recipient = { ai_honor >= high_positive_ai_value }
+		}
+		modifier = {
+			add = -10
+			desc = FTR_PATRON_INVEST_JUST
+			scope:recipient = { has_trait = just }
+		}
+		# ===== 地位（线性，公爵级为 0 基准）：weight =（公爵级 − 头衔等级）× 10 =====
+		# 无头衔 +30、男爵 +20、伯爵 +10（各行政类政体下无地世族 / 士绅的庄园头衔即此级）、
+		# 公爵 0、国王 −10、皇帝 −20、霸权 −30。
+		# 头衔越高越看不上商贾之资，无实地的贵人则稳定高于同级的实地领主。
+		modifier = {
+			add = {
+				value = tier_duchy
+				subtract = scope:recipient.highest_held_title_tier
+				multiply = 10
+			}
+			desc = FTR_PATRON_INVEST_STATUS
+		}
+		modifier = {
+			add = 10
+			desc = FTR_PATRON_INVEST_LIKES_ME
+			scope:recipient = {
+				opinion = {
+					target = scope:actor
+					value >= 50
+				}
+			}
+		}
+		modifier = {
+			add = -30
+			desc = FTR_PATRON_INVEST_HATES_ME
+			scope:recipient = {
+				opinion = {
+					target = scope:actor
+					value <= -50
+				}
+			}
+		}
+	}
+}
+
+######### 为族人铺路 ##########
+ftr_patron_family_estate_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	greeting = positive
+	desc = ftr_patron_family_estate_interaction_desc
+	notification_text = ftr_patron_family_estate_interaction_text
+	cooldown_against_recipient = { years = 10 }
+	ai_maybe = yes
+	ai_frequency = 120
+	ai_targets = {
+		ai_recipients = dynasty
+		max = 3
+	}
+
+	cost = {
+		gold = ftr_family_estate_cost_value
+	}
+
+	is_shown = {
+		scope:actor = {
+			is_capable_adult = yes
+			NOT = { is_imprisoned = yes }
+			government_has_flag = government_is_merchant
+			gold >= ftr_family_estate_cost_value
+			ftr_merchant_patron_admin_realm_trigger = yes
+		}
+		scope:recipient = {
+			ftr_merchant_family_estate_candidate_trigger = yes
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			custom_tooltip = {
+				text = ftr_patron_family_estate_needs_gold_tt
+				gold >= ftr_family_estate_cost_value
+			}
+		}
+	}
+
+	can_send = {}
+
+	on_accept = {
+		ftr_merchant_grant_family_estate_effect = yes
+	}
+
+	# 资助的是自己麾下的廷臣，等于家主替族人做主：没有拒绝的余地。
+	auto_accept = yes
+
+	ai_will_do = {
+		base = -20
+		modifier = {
+			# 野心勃勃的商人更热衷为家族铺路
+			add = 40
+			scope:actor = { has_trait = ambitious }
+		}
+		modifier = {
+			add = 10
+			scope:actor = { gold >= 1000 }
+		}
+		modifier = {
+			add = -30
+			scope:actor = { has_trait = content }
+		}
+	}
+}

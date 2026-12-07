@@ -360,10 +360,13 @@ ftr_personal_merit_consume_effect = {
 			}
 		}
 		# 2) 再扣从征账
+		# 注：ftr_pm_remaining 由本效果开头 set_variable 建立，执行期必定存在；
+		# 但 tooltip 阶段会重走效果树而不执行 set_variable，故必须先 has_variable 守卫。
 		if = {
 			limit = {
 				has_variable = ftr_personal_merit_crown
 				var:ftr_personal_merit_crown > 0
+				has_variable = ftr_pm_remaining
 				var:ftr_pm_remaining > 0
 			}
 			change_variable = {

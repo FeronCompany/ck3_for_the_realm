@@ -12,7 +12,7 @@
  ftr_warlord_secede_decision_confirm:0 "The Time Has Come!"
  ftr_warlord_not_already_tt:0 "Has not carved out a domain yet"
  ftr_warlord_liege_prolonged_civil_war_tt:0 "Our lord has been mired in civil war for over five years and has yet to gain the upper hand"
- ftr_warlord_needs_real_land_tt:0 "We hold real land of our own — a mere noble house title is not enough"
+ ftr_warlord_needs_real_land_tt:0 "We must hold real land — theocratic, holy order, noble estate and merchant company titles cannot secede"
  ftr_warlord_secede_decision_effect_tt:0 "A hidden roll of our [diplomacy|E] and [intrigue|E] against our [liege|E]'s decides whether the secession succeeds"
  ftr_warlord_secede_success_tt:0 "Secession Succeeded"
  ftr_warlord_secede_failure_tt:0 "Secession Failed, The Plot Is Exposed"

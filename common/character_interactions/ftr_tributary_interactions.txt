@@ -1,0 +1,386 @@
+﻿
+##############################################################
+### 要求转移朝贡
+##############################################################
+ftr_transfer_tributary_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	greeting = positive
+	can_send_despite_rejection = yes
+	desc = ftr_transfer_tributary_interaction_desc
+	notification_text = ftr_transfer_tributary_interaction_text
+	cooldown_against_recipient = { years = 10 }
+	ai_maybe = yes
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 120
+		kingdom = 60
+		empire = 30
+		hegemony = 20
+	}
+	ai_targets = {
+		ai_recipients = neighboring_rulers_including_tributary_borders
+		max = 5
+	}
+
+	is_shown = {
+		scope:actor = {
+			is_capable_adult = yes
+			is_independent_ruler = yes
+			is_landed = yes
+			# 放宽自原版 can_get_tributaries_peacefully_trigger：
+			# 只要「能拥有朝贡者」即可索要（天朝制 / 行政制 / 游牧等），不再限于少数政体。
+			can_have_tributaries_trigger = yes
+			# 战争状态不再是硬门槛：改由 ai_will_do 权衡（自己也开战时 AI 极少发难，
+			# 玩家则仍可冒险），见下方 ai_will_do 的 ACTOR_AT_WAR 项。
+			highest_held_title_tier >= tier_duchy
+		}
+		scope:recipient = {
+			is_tributary = yes
+			is_independent_ruler = yes
+			is_landed = yes
+			is_adult = yes
+			suzerain != scope:actor
+			top_suzerain ?= { NOT = { this = scope:actor } }
+			# 商人朝贡者（庇护者契约）不参与朝贡争夺
+			NOT = { government_has_flag = cannot_be_vassal_or_liege }
+			NOT = { has_subject_contract_group = tributary_merchant }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			NOT = { has_truce = scope:recipient }
+			is_available_allow_travelling = yes
+		}
+		scope:recipient = {
+			custom_tooltip = {
+				text = ftr_transfer_tributary_cooldown_tt
+				NOT = { has_character_flag = ftr_transfer_tributary_cooldown }
+			}
+		}
+	}
+
+	cost = {
+		prestige = minor_prestige_value
+	}
+
+	on_accept = {
+		# 旧宗主须在 end_tributary 之前抓取，否则关系已断
+		scope:recipient.suzerain ?= { save_scope_as = ftr_tt_old_suzerain }
+
+		scope:recipient = {
+			if = {
+				limit = { is_tributary = yes }
+				end_tributary = yes
+			}
+			start_tributary = {
+				contract_group = ftr_tributary_transfer
+				suzerain = scope:actor
+			}
+			if = {
+				limit = { is_tributary = yes }
+				hidden_effect = {
+					# 中性档：只要贡金，不要兵役
+					tributary_contract_set_obligation_level = {
+						type = default_tributary_taxes
+						level = 1
+					}
+				}
+			}
+			add_character_flag = {
+				flag = ftr_transfer_tributary_cooldown
+				years = 10
+			}
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = ftr_transfer_tributary_accepted_tt
+				left_icon = scope:actor
+			}
+		}
+
+		scope:ftr_tt_old_suzerain ?= {
+			add_opinion = {
+				target = scope:actor
+				modifier = ftr_tributary_taken_opinion
+			}
+			send_interface_message = {
+				type = event_diplomacy_bad_with_text
+				title = ftr_transfer_tributary_old_suzerain_title
+				desc = ftr_transfer_tributary_old_suzerain_desc
+				left_icon = scope:actor
+				right_icon = scope:recipient
+			}
+		}
+
+		scope:recipient = {
+			add_opinion = {
+				target = scope:actor
+				modifier = grateful_opinion
+				opinion = 10
+			}
+		}
+	}
+
+	on_decline = {
+		custom_tooltip = ftr_transfer_tributary_refused_tt
+		# 被索要者同样进入冷却，避免被连续索要
+		scope:recipient = {
+			save_scope_as = ftr_tt_target
+			add_character_flag = {
+				flag = ftr_transfer_tributary_cooldown
+				years = 10
+			}
+		}
+		# 弹出发动朝贡战争的选择（宣战走原版 make_tributary_cb）
+		scope:actor = {
+			trigger_event = {
+				id = ftr_tributary_event.0001
+				days = 1
+			}
+		}
+	}
+
+	ai_will_do = {
+		base = 0
+
+		# ===== 与对方本身的实力对比 =====
+		modifier = {
+			add = 40
+			desc = FTR_TRANSFER_TRIBUTARY_TARGET_WEAK
+			scope:actor = {
+				current_military_strength > scope:recipient.one_and_a_half_times_current_military_strength
+			}
+		}
+		modifier = {
+			add = 30
+			desc = FTR_TRANSFER_TRIBUTARY_TIER_UP
+			scope:actor = {
+				primary_title.tier >= scope:recipient.primary_title.tier
+			}
+		}
+
+		# ===== 与其旧宗主的实力对比：要挖人，先得压得住旧主 =====
+		modifier = {
+			add = 35
+			desc = FTR_TRANSFER_TRIBUTARY_SUZERAIN_WEAK
+			scope:recipient.suzerain ?= {
+				current_military_strength < scope:actor.current_military_strength
+			}
+		}
+		modifier = {
+			add = -50
+			desc = FTR_TRANSFER_TRIBUTARY_SUZERAIN_STRONG
+			scope:recipient.suzerain ?= {
+				current_military_strength > scope:actor.one_and_a_half_times_current_military_strength
+			}
+		}
+
+		# ===== 战争状态 =====
+		modifier = { # 旧主分身乏术，正是挖角良机
+			add = 25
+			desc = FTR_TRANSFER_TRIBUTARY_SUZERAIN_AT_WAR
+			scope:recipient.suzerain ?= { is_at_war = yes }
+		}
+		modifier = { # 我自己也在打仗，不宜再树敌
+			add = -30
+			desc = FTR_TRANSFER_TRIBUTARY_ACTOR_AT_WAR
+			scope:actor = { is_at_war = yes }
+		}
+		modifier = { # 对方正陷于战事，自顾不暇，正是下手良机
+			add = 25
+			desc = FTR_TRANSFER_TRIBUTARY_TARGET_AT_WAR
+			scope:recipient = { is_at_war = yes }
+		}
+
+		# ===== 性格 =====
+		modifier = {
+			add = 25
+			desc = FTR_TRANSFER_TRIBUTARY_AMBITION
+			scope:actor = {
+				OR = {
+					has_trait = ambitious
+					has_trait = arrogant
+				}
+			}
+		}
+		modifier = {
+			add = -40
+			desc = FTR_TRANSFER_TRIBUTARY_CONTENT
+			scope:actor = {
+				OR = {
+					has_trait = content
+					has_trait = craven
+				}
+			}
+		}
+		modifier = {
+			add = -20
+			desc = FTR_TRANSFER_TRIBUTARY_HONOR
+			scope:actor = {
+				OR = {
+					has_trait = just
+					has_trait = honest
+				}
+			}
+		}
+
+		# ===== 朝贡国已多，见好就收 =====
+		modifier = {
+			add = -30
+			scope:actor = {
+				any_tributary = { count >= 5 }
+			}
+		}
+	}
+
+	ai_accept = {
+		# 已奉他人为宗主，天然比「无主之国」更难答应
+		base = -20
+
+		# ===== 实力 =====
+		modifier = {
+			add = 30
+			desc = FTR_TRANSFER_TRIBUTARY_ACTOR_STRONG
+			scope:recipient = {
+				current_military_strength < scope:actor.eighty_percent_of_current_military_strength
+			}
+		}
+		modifier = { # 旧主安内且弱于我方：正是脱离的好时机
+			add = 20
+			desc = FTR_TRANSFER_TRIBUTARY_OLD_WEAK
+			scope:recipient.suzerain ?= {
+				is_at_war = no
+				current_military_strength < scope:actor.current_military_strength
+			}
+		}
+		modifier = { # 旧主安内、尚有余力庇护：不愿改奉；旧主忙于战事则此减成取消（归零）
+			add = -20
+			desc = FTR_TRANSFER_TRIBUTARY_SUZERAIN_BUSY
+			scope:recipient.suzerain ?= { is_at_war = no }
+		}
+
+		# ===== 好感：对发起方（连续值，好感越高越愿改奉）=====
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.4
+		}
+
+		# ===== 好感：对自己的宗主（连续值；好感越高越不愿改换门庭）=====
+		opinion_modifier = {
+			trigger = { exists = scope:recipient.suzerain }
+			who = scope:recipient
+			opinion_target = scope:recipient.suzerain
+			multiplier = -0.4
+		}
+
+		# ===== 宗族 / 文化 =====
+		modifier = {
+			add = 15
+			desc = FTR_TRANSFER_TRIBUTARY_SAME_DYNASTY
+			scope:recipient = { dynasty = scope:actor.dynasty }
+		}
+		modifier = {
+			add = 20
+			desc = FTR_TRANSFER_TRIBUTARY_SAME_CULTURE
+			scope:recipient = { has_same_culture_as = scope:actor }
+		}
+		modifier = {
+			add = 12
+			desc = FTR_TRANSFER_TRIBUTARY_SAME_HERITAGE
+			scope:recipient = {
+				culture = { has_same_culture_heritage = scope:actor.culture }
+			}
+		}
+
+		# ===== 信仰与礼仪：对发起方 =====
+		modifier = {
+			add = 25
+			desc = FTR_TRANSFER_TRIBUTARY_SAME_FAITH
+			scope:recipient = { faith = scope:actor.faith }
+		}
+		modifier = {
+			add = 12
+			desc = FTR_TRANSFER_TRIBUTARY_SAME_RELIGION
+			scope:recipient = {
+				NOT = { faith = scope:actor.faith }
+				religion = scope:actor.faith.religion
+			}
+		}
+		modifier = {
+			add = -30
+			desc = FTR_TRANSFER_TRIBUTARY_HEATHEN
+			scope:recipient = {
+				NOT = { religion = scope:actor.faith.religion }
+			}
+		}
+		modifier = {
+			add = 15
+			desc = FTR_TRANSFER_TRIBUTARY_SAME_RITE
+			scope:actor = { exists = rite }
+			scope:recipient = {
+				exists = rite
+				rite = scope:actor.rite
+			}
+		}
+
+		# ===== 文化：对现任宗主（与"对发起方"同口径、符号相反）=====
+		modifier = { # 旧主与我同文化：现状可接受，减成
+			add = -20
+			desc = FTR_TRANSFER_TRIBUTARY_SUZERAIN_SAME_CULTURE
+			scope:recipient.suzerain ?= { has_same_culture_as = scope:recipient }
+		}
+		modifier = { # 旧主与我同文化圈
+			add = -12
+			desc = FTR_TRANSFER_TRIBUTARY_SUZERAIN_SAME_HERITAGE
+			scope:recipient.suzerain ?= {
+				culture = { has_same_culture_heritage = scope:recipient.culture }
+			}
+		}
+
+		# ===== 信仰与礼仪：对现任宗主（同上口径、符号相反）=====
+		modifier = { # 旧主与我同信仰：改换门庭的心理门槛更高
+			add = -25
+			desc = FTR_TRANSFER_TRIBUTARY_SUZERAIN_SAME_FAITH
+			scope:recipient.suzerain ?= { faith = scope:recipient.faith }
+		}
+		modifier = { # 旧主与我同宗教（异信）：门槛略低
+			add = -12
+			desc = FTR_TRANSFER_TRIBUTARY_SUZERAIN_SAME_RELIGION
+			scope:recipient.suzerain ?= {
+				NOT = { faith = scope:recipient.faith }
+				religion = scope:recipient.faith.religion
+			}
+		}
+		modifier = { # 旧主与我异教：苦其久矣，乐见新主
+			add = 30
+			desc = FTR_TRANSFER_TRIBUTARY_SUZERAIN_HEATHEN
+			scope:recipient.suzerain ?= {
+				NOT = { religion = scope:recipient.faith.religion }
+			}
+		}
+		modifier = { # 旧主与我同礼仪
+			add = -15
+			desc = FTR_TRANSFER_TRIBUTARY_SUZERAIN_SAME_RITE
+			scope:recipient.suzerain ?= { exists = rite }
+			scope:recipient = {
+				exists = rite
+				rite = scope:recipient.suzerain.rite
+			}
+		}
+
+		# ===== 性格 =====
+		modifier = {
+			add = -20
+			desc = FTR_TRANSFER_TRIBUTARY_LOYAL
+			scope:recipient = {
+				OR = {
+					has_trait = loyal
+					has_trait = honest
+				}
+			}
+		}
+	}
+}

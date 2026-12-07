@@ -1,0 +1,19 @@
+﻿
+##############################################################
+### 商人增强 · 数值
+##############################################################
+
+# ===== 投资贵人：花费与收益 =====
+ftr_patron_invest_gold_small_value = 100
+ftr_patron_invest_gold_large_value = 250
+
+# 功勋政体（天朝制 / 贤能制 / 草原行政）：defines LEVELS_MERIT = 100 / 1000 / 2000 ...
+ftr_patron_invest_merit_small_value = 100
+ftr_patron_invest_merit_large_value = 250
+
+# 行政类政体的政治影响力：defines LEVELS_INFLUENCE = 1000 / 2000 / 4000 / 8000
+ftr_patron_invest_influence_small_value = 200
+ftr_patron_invest_influence_large_value = 500
+
+# ===== 为族人铺路：投资一位行政制世族（庄园主）的代价 =====
+ftr_family_estate_cost_value = 300

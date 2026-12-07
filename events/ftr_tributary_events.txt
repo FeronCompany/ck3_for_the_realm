@@ -1,0 +1,196 @@
+﻿
+namespace = ftr_tributary_event
+
+##############################################################
+### 0001 要求转移朝贡被拒：是否立即发动朝贡战争
+### root = 发起者（交互 actor）；需已保存 scope:ftr_tt_target
+##############################################################
+ftr_tributary_event.0001 = {
+	type = character_event
+	title = ftr_tributary_event.0001.t
+	desc = ftr_tributary_event.0001.desc
+	theme = realm
+	left_portrait = {
+		character = root
+	}
+	right_portrait = {
+		character = scope:ftr_tt_target
+	}
+
+	immediate = {}
+
+	option = { # 兴兵夺取
+		name = ftr_tributary_event.0001.a
+		trigger = {
+			scope:ftr_tt_target = {
+				is_tributary = yes
+				is_landed = yes
+				is_at_war = no
+			}
+			NOT = { has_truce = scope:ftr_tt_target }
+		}
+		start_war = {
+			target = scope:ftr_tt_target
+			# 复用原版「使其朝贡」CB：战争分数/失效规则/停战全部沿用原版
+			casus_belli = make_tributary_cb
+		}
+		ai_chance = {
+			base = 60
+			modifier = {
+				add = 40
+				OR = {
+					has_trait = wrathful
+					has_trait = ambitious
+				}
+			}
+			modifier = {
+				add = -40
+				OR = {
+					has_trait = craven
+					has_trait = content
+				}
+			}
+			modifier = {
+				add = -30
+				has_trait = forgiving
+			}
+			modifier = {
+				add = 20
+				scope:ftr_tt_target = {
+					current_military_strength < root.eighty_percent_of_current_military_strength
+				}
+			}
+		}
+	}
+
+	option = { # 暂且容忍
+		name = ftr_tributary_event.0001.b
+		add_prestige = {
+			value = minor_prestige_value
+			multiply = -1.0
+		}
+		stress_impact = {
+			wrathful = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 40
+				has_trait = forgiving
+			}
+			modifier = {
+				add = -30
+				has_trait = wrathful
+			}
+		}
+	}
+
+	after = {}
+}
+
+##############################################################
+### 0002 旧宗主：是否出兵支援即将被夺走的朝贡国
+### root = 旧宗主；需已保存 scope:ftr_tt_war / scope:ftr_tt_attacker / scope:ftr_tt_defender
+##############################################################
+ftr_tributary_event.0002 = {
+	type = character_event
+	title = ftr_tributary_event.0002.t
+	desc = ftr_tributary_event.0002.desc
+	theme = realm
+	left_portrait = {
+		character = root
+	}
+	right_portrait = {
+		character = scope:ftr_tt_attacker
+	}
+
+	immediate = {}
+
+	option = { # 出兵相助
+		name = ftr_tributary_event.0002.a
+		trigger = {
+			scope:ftr_tt_war = {
+				NOT = { is_participant = root }
+			}
+			NOT = { is_at_war_with = scope:ftr_tt_attacker }
+		}
+		scope:ftr_tt_war = {
+			add_defender = root
+		}
+		reverse_add_opinion = {
+			target = scope:ftr_tt_defender
+			modifier = grateful_opinion
+			opinion = 30
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 30
+				scope:ftr_tt_defender = {
+					OR = {
+						opinion = { target = root value >= 50 }
+						dynasty = root.dynasty
+					}
+				}
+			}
+			modifier = {
+				add = 25
+				OR = {
+					has_trait = loyal
+					has_trait = honest
+					has_trait = just
+				}
+			}
+			modifier = {
+				add = -40
+				OR = {
+					has_trait = craven
+					has_trait = content
+				}
+			}
+			modifier = {
+				add = -30
+				is_at_war = yes
+			}
+			modifier = {
+				add = -20
+				scope:ftr_tt_attacker = {
+					current_military_strength > root.current_military_strength
+				}
+			}
+		}
+	}
+
+	option = { # 作壁上观
+		name = ftr_tributary_event.0002.b
+		stress_impact = {
+			loyal = medium_stress_impact_gain
+			just = minor_stress_impact_gain
+		}
+		reverse_add_opinion = {
+			target = scope:ftr_tt_defender
+			modifier = abandoned_me_opinion
+			opinion = -30
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 40
+				OR = {
+					has_trait = craven
+					has_trait = content
+				}
+			}
+			modifier = {
+				add = 30
+				is_at_war = yes
+			}
+			modifier = {
+				add = -30
+				has_trait = loyal
+			}
+		}
+	}
+
+	after = {}
+}

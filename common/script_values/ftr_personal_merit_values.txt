@@ -106,11 +106,14 @@ ftr_personal_merit_ui_display_value = {
 ########## 五、消耗（影子运算辅助，见 consume 效果）##########
 # 本步从拥立账可扣额度 = min(backing, remaining)。求值域 = 效劳方；
 # ftr_pm_remaining 为 consume 效果设置的临时余量变量。
+# 注：ftr_pm_remaining 只在效果执行期存在；构建 tooltip 时会重走效果树但不执行
+# set_variable，故所有读取都必须先 has_variable 守卫，否则刷 error.log。
 ftr_personal_merit_backing_take_value = {
 	value = 0
 	if = {
 		limit = {
 			has_variable = ftr_personal_merit_backing
+			has_variable = ftr_pm_remaining
 			var:ftr_personal_merit_backing >= var:ftr_pm_remaining
 		}
 		value = var:ftr_pm_remaining
@@ -130,6 +133,7 @@ ftr_personal_merit_crown_take_value = {
 	if = {
 		limit = {
 			has_variable = ftr_personal_merit_crown
+			has_variable = ftr_pm_remaining
 			var:ftr_personal_merit_crown >= var:ftr_pm_remaining
 		}
 		value = var:ftr_pm_remaining

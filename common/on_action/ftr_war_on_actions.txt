@@ -101,6 +101,7 @@ ftr_military_intervention_clear_debt_on_action = {
 on_war_won_attacker = {
 	on_actions = {
 		ftr_military_intervention_attacker_win_on_action
+		ftr_transfer_tributary_victory_fix_on_action
 	}
 }
 
@@ -119,5 +120,81 @@ on_war_white_peace = {
 on_war_invalidated = {
 	on_actions = {
 		ftr_military_intervention_clear_debt_on_action
+	}
+}
+
+# 「转移朝贡」开战：旧宗主决定是否出兵支援即将被夺走的朝贡国。
+# 复用原版 make_tributary_cb，故以「客体本就是他人朝贡国」识别转移场景
+# （普通朝贡战争的客体无宗主，不会命中）。
+# on_war_started 提供 scope:war / scope:attacker / scope:defender。
+ftr_transfer_tributary_war_started_on_action = {
+	effect = {
+		if = {
+			limit = {
+				scope:war = { using_cb = make_tributary_cb }
+				scope:defender = {
+					is_tributary = yes
+					suzerain != scope:attacker
+				}
+				scope:defender.suzerain ?= {
+					is_alive = yes
+					is_independent_ruler = yes
+				}
+			}
+			scope:war = { save_scope_as = ftr_tt_war }
+			scope:attacker = { save_scope_as = ftr_tt_attacker }
+			scope:defender = { save_scope_as = ftr_tt_defender }
+			scope:defender.suzerain = {
+				trigger_event = {
+					id = ftr_tributary_event.0002
+					days = 1
+				}
+			}
+		}
+	}
+}
+
+# 「转移朝贡」胜利兜底：
+# 原版 make_tributary_cb 的 on_victory 只调用 start_tributary、不会先 end 旧朝贡。
+# 若打完客体仍奉着别人（suzerain != 我方），说明原版没能顶替，此处补一次「先断后挂」，
+# 并统一改挂本 Mod 的中性档契约组；原版若已成功顶替则不触发（保持原版结算原样）。
+# 判据本身即可区分场景：普通朝贡战争的客体无宗主，永远不会命中。
+ftr_transfer_tributary_victory_fix_on_action = {
+	effect = {
+		if = {
+			limit = {
+				scope:war = { using_cb = make_tributary_cb }
+				scope:attacker ?= { is_alive = yes }
+				scope:defender ?= {
+					is_alive = yes
+					is_landed = yes
+					is_tributary = yes
+					NOT = { is_tributary_of = scope:attacker }
+				}
+			}
+			scope:defender = {
+				custom_tooltip = ftr_transfer_tributary_victory_fix_tt
+				end_tributary = yes
+				start_tributary = {
+					contract_group = ftr_tributary_transfer
+					suzerain = scope:attacker
+				}
+				if = {
+					limit = { is_tributary = yes }
+					hidden_effect = {
+						tributary_contract_set_obligation_level = {
+							type = default_tributary_taxes
+							level = 1
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+on_war_started = {
+	on_actions = {
+		ftr_transfer_tributary_war_started_on_action
 	}
 }

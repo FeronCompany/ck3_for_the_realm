@@ -1,0 +1,13 @@
+﻿l_simp_chinese:
+
+ # ===== 0001 索要被拒 =====
+ ftr_tributary_event.0001.t:0 "朝贡交涉破裂"
+ ftr_tributary_event.0001.desc:0 "对方断然拒绝改奉宗主。既然好言不管用，或许该让刀剑来说话——也可以暂且咽下这口气。"
+ ftr_tributary_event.0001.a:0 "兴兵夺取！"
+ ftr_tributary_event.0001.b:0 "暂且容忍"
+
+ # ===== 0002 旧宗主抉择 =====
+ ftr_tributary_event.0002.t:0 "朝贡国告急"
+ ftr_tributary_event.0002.desc:0 "邻邦正以武力胁迫我们的朝贡国改奉新主。是否出兵相助，全在我们一念之间。"
+ ftr_tributary_event.0002.a:0 "出兵相助"
+ ftr_tributary_event.0002.b:0 "作壁上观"

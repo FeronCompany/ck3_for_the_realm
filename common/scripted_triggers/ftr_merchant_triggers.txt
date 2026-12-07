@@ -1,0 +1,36 @@
+﻿
+##############################################################
+### 商人（government_is_merchant）· 脚本条件
+###
+### 约定：商人政体带 cannot_be_vassal_or_liege，没有领主；
+### 其「庇护者」即商人朝贡契约（tributary_merchant）的 suzerain
+### （见原版 start_tributary_interaction_effect 的 Merchant Tributaries 分支）。
+##############################################################
+
+# 求值域：商人本人。庇护者或其最高领主是否为行政类政体
+# （行政制 / 天朝制 / 贤能制 / 草原行政 / 日本律令，均以 government_has_mechanic = administrative 判定）。
+ftr_merchant_patron_admin_realm_trigger = {
+	suzerain ?= {
+		OR = {
+			government_has_mechanic = administrative
+			top_liege ?= { government_has_mechanic = administrative }
+		}
+	}
+}
+
+# 求值域：交互上下文（scope:actor = 商人，scope:recipient = 族人）。
+# 可被投资为行政制世族（庄园主）的族人：同宗族、**自己的廷臣**（随自己经商的自己人）、
+# 无头衔无封地、不是家主、也不是自己的继承人——否则等于把家业提前分出去。
+# 要求「是自己廷臣」也免去了授封前先把人送去庇护者宫廷这一多余步骤。
+ftr_merchant_family_estate_candidate_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_imprisoned = no
+	is_ruler = no
+	is_landed = no
+	is_courtier_of = scope:actor
+	dynasty = scope:actor.dynasty
+	NOT = { any_held_title = { always = yes } }
+	NOT = { is_house_head = yes }
+	NOT = { is_heir_of = scope:actor }
+}

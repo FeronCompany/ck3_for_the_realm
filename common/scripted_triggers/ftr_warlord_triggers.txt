@@ -13,17 +13,29 @@ ftr_warlord_is_civil_war_trigger = {
 }
 
 # 求值域：领主。宽松判定：是否正处于内战（决议 is_shown 用，不论时长与战况）。
+# 【主体限制】领主必须是该内战的主要交战方（primary_attacker / primary_defender）。
+# 仅以次要参战方身份被卷入内战（盟友、被拉入的同阵营封臣等）不算「被内战拖住」，
+# 否则会出现「领主明明只是在别人内战里打酱油，封臣却能以乱局为由割据」。
 ftr_warlord_liege_in_civil_war_trigger = {
 	any_character_war = {
 		ftr_warlord_is_civil_war_trigger = yes
+		OR = {
+			primary_attacker = prev
+			primary_defender = prev
+		}
 	}
 }
 
 # 求值域：领主。严格判定：任一内战持续 >5 年，且领主自身在该内战中的战争分数 < 50。
 # 注：迭代 war 列表时 prev = 被迭代的角色（原版 secede_from_empire_decision 同写法）。
+# 【主体限制】同上：只统计领主自己作为主要交战方的内战。
 ftr_warlord_liege_prolonged_civil_war_trigger = {
 	any_character_war = {
 		ftr_warlord_is_civil_war_trigger = yes
+		OR = {
+			primary_attacker = prev
+			primary_defender = prev
+		}
 		war_days > 1826 # 约 5 年
 		trigger_if = {
 			limit = { is_attacker = prev }
@@ -40,12 +52,26 @@ ftr_warlord_has_real_land_trigger = {
 	exists = capital_county
 }
 
+# 求值域：申请割据的直属臣属。主头衔必须是「实封领地」：
+# 宗教领袖（神权政体 / 信仰领袖）、骑士团与修道会、世族庄园头衔、商团头衔
+# 都不能拿来割据，只认真正的实体领地。
+ftr_warlord_seceder_title_valid_trigger = {
+	primary_title = { is_landless_type_title = no }
+	NOT = { primary_title = { is_noble_family_title = yes } }
+	NOT = { government_has_flag = government_is_theocracy }
+	NOT = { government_has_flag = government_is_holy_order }
+	NOT = { government_has_flag = government_is_merchant }
+	# is_head_of_faith 是「头衔」触发器，须在头衔作用域求值（直接写在角色域会报错）
+	NOT = { primary_title = { is_head_of_faith = yes } }
+	ftr_warlord_has_real_land_trigger = yes
+}
+
 # 求值域：申请割据的直属臣属。决议 is_valid 的严格门槛。
 ftr_warlord_can_secede_trigger = {
 	# 决议置灰时给出可读的失败原因
 	custom_tooltip = {
 		text = ftr_warlord_needs_real_land_tt
-		ftr_warlord_has_real_land_trigger = yes
+		ftr_warlord_seceder_title_valid_trigger = yes
 	}
 	is_independent_ruler = no
 	is_at_war = no
